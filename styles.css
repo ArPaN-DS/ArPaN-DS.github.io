@@ -1367,5 +1367,253 @@ body.has-3d .hero__hint { position: absolute; bottom: 2.2rem; left: var(--pad); 
   padding-top: 1rem;
 }
 
+/* ============================================================
+   RESPONSIVE DESIGN & DISPLAY BREAKPOINTS
+   ============================================================ */
+
+/* 1. Large Laptops & Mid-size Desktops (<= 1100px) */
+@media (max-width: 1100px) {
+  :root {
+    --pad: 2.2rem;
+  }
+  .xp__item {
+    grid-template-columns: 11rem 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* 2. Tablets, Foldables & Mobile Landscape (<= 860px) */
+@media (max-width: 860px) {
+  :root {
+    --pad: 1.5rem;
+  }
+  
+  .nav {
+    flex-wrap: wrap;
+    padding-inline: 1.2rem;
+    gap: 0.6rem;
+  }
+  
+  .nav__links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-top: 0.6rem;
+    padding-bottom: 0.4rem;
+    border-top: 1px solid var(--line);
+    margin-top: 0.3rem;
+    gap: 1.2rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav__links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav__links a {
+    flex-shrink: 0;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    padding: 0.4rem 0.2rem;
+  }
+  
+  .hero {
+    min-height: auto;
+    padding-top: 7.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .hero__title {
+    font-size: clamp(2.1rem, 7vw, 3.2rem);
+    line-height: 1.12;
+  }
+  .hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: 0.8rem;
+  }
+  .hero__cta .btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 48px;
+  }
+  
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 1.6rem 1rem;
+  }
+  .stat:nth-child(1), .stat:nth-child(2) {
+    border-top: none;
+  }
+  .stat:nth-child(2n+1) {
+    padding-left: 0;
+  }
+  
+  .xp__item {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding-block: 1.8rem;
+  }
+  .xp__when {
+    margin-bottom: 0.2rem;
+  }
+
+  .lab__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .lab__tabs {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  .lab__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .lab__tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+
+  .filter-bar {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+    padding-bottom: 0.4rem;
+  }
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 42px;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .about__photo img {
+    height: auto;
+    max-height: 420px;
+    object-fit: cover;
+  }
+}
+
+/* 3. Small Mobile Smartphones (<= 600px) */
+@media (max-width: 600px) {
+  :root {
+    --pad: 1rem;
+  }
+
+  .nav__brand span {
+    font-size: 0.88rem;
+  }
+  .theme-toggle-btn {
+    padding: 0.35rem 0.65rem;
+    font-size: 0.7rem;
+    min-height: 40px;
+  }
+  .btn--pill {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.68rem;
+    min-height: 40px;
+  }
+
+  .card__body {
+    padding: 1.25rem;
+  }
+  .card__meta {
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .card__metrics {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .contact__mail {
+    font-size: clamp(1.3rem, 6vw, 2.2rem);
+    word-break: break-all;
+  }
+  .contact__links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+  .contact__links a {
+    min-height: 44px;
+    padding: 0.5rem 0.8rem;
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  .footer {
+    flex-direction: column;
+    gap: 0.6rem;
+    text-align: center;
+  }
+
+  .modal__card {
+    width: 95vw;
+    padding: 1.2rem;
+    max-height: 88vh;
+    border-radius: 16px;
+  }
+  .modal__close {
+    top: 1rem;
+    right: 1rem;
+    width: 42px;
+    height: 42px;
+  }
+
+  .back-to-top {
+    bottom: 1.2rem;
+    right: 1.2rem;
+    width: 44px;
+    height: 44px;
+  }
+  #shapeLabel {
+    display: none;
+  }
+}
+
+/* 4. Ultra Small Displays & Outer Foldables (<= 380px) */
+@media (max-width: 380px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .stat {
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .stat:first-child {
+    border-top: none;
+  }
+  .stat__n {
+    font-size: 2.2rem;
+  }
+  .hero__title {
+    font-size: 1.85rem;
+  }
+  .services {
+    grid-template-columns: 1fr;
+  }
+  .topo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
 
