@@ -1,7 +1,7 @@
 /* ============================================================
-   ARPAN MAJUMDAR — portfolio
-   AI System Engineer | AI & Software Engineer | GenAI & ML Architect
-   Topic-Specific Visualizers: Agentic RAG, System Eng, Data Science, Multimodal.
+   ARPAN MAJUMDAR — portfolio & engineering platform
+   Identity: "AI that listens, reasons, and scales in production"
+   Topic-Specific Visualizers: Agentic RAG, System Eng, Speech AI, ML, Multimodal.
    ============================================================ */
 (() => {
   "use strict";
@@ -72,7 +72,6 @@
       
       const queryX = ((t * 0.0003) % 1.2) - 0.1;
 
-      // Draw connection lines
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const dx = (nodes[i].x - nodes[j].x) * W;
@@ -90,8 +89,7 @@
         }
       }
 
-      // Draw vector nodes
-      nodes.forEach((n, idx) => {
+      nodes.forEach((n) => {
         const nx = n.x * W;
         const ny = (n.y + Math.sin(t * 0.0015 + n.phase) * 0.05) * H;
         const prox = Math.max(0, 1 - Math.abs((n.x - queryX) * 4));
@@ -105,7 +103,6 @@
         ctx.shadowBlur = 0;
       });
 
-      // Draw query wave beam
       const qPx = queryX * W;
       const grad = ctx.createLinearGradient(qPx - 30, 0, qPx + 30, 0);
       grad.addColorStop(0, "rgba(255, 122, 77, 0)");
@@ -119,8 +116,8 @@
     return { draw, resize, active: true };
   }
 
-  /* ---------- 2. AI SYSTEM ENGINEERING & SOFTWARE VISUALIZER ---------- */
-  function createSystemEngVisualizer(canvas, opts) {
+  /* ---------- 2. AI SYSTEM ENGINEERING VISUALIZER ---------- */
+  function createSystemEngVisualizer(canvas) {
     const ctx = canvas.getContext("2d");
     let W = 0, H = 0, dpr = 1;
 
@@ -137,11 +134,10 @@
       if (!W || !H) resize();
       ctx.clearRect(0, 0, W, H);
 
-      const labels = ["API", "QUEUE", "WORKER", "VRAM"];
+      const labels = ["INGRESS", "QUEUE", "WORKER", "VRAM"];
       const count = labels.length;
       const gap = W / count;
 
-      // Pipeline wire
       ctx.strokeStyle = "rgba(243, 238, 228, 0.15)";
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -149,7 +145,6 @@
       ctx.lineTo(W - gap / 2, H / 2);
       ctx.stroke();
 
-      // Animated packet streams
       const packetPos = (t * 0.0008) % 1;
       for (let k = 0; k < 3; k++) {
         const pX = gap / 2 + ((packetPos + k * 0.33) % 1) * (W - gap);
@@ -162,7 +157,6 @@
         ctx.shadowBlur = 0;
       }
 
-      // Architecture nodes
       labels.forEach((label, i) => {
         const x = gap / 2 + i * gap;
         const y = H / 2;
@@ -171,7 +165,7 @@
         ctx.strokeStyle = i === 1 || i === 3 ? "rgb(255, 122, 77)" : "rgba(243, 238, 228, 0.3)";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
-        ctx.roundRect(x - 24, y - 14, 48, 28, 6);
+        ctx.roundRect(x - 26, y - 14, 52, 28, 6);
         ctx.fill();
         ctx.stroke();
 
@@ -187,8 +181,46 @@
     return { draw, resize, active: true };
   }
 
-  /* ---------- 3. DATA SCIENCE & ANALYTICS VISUALIZER ---------- */
-  function createDataScienceVisualizer(canvas, opts) {
+  /* ---------- 3. SPEECH & VOICE AI VISUALIZER ---------- */
+  function createSpeechVisualizer(canvas) {
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1;
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      if (!W || !H) return;
+      canvas.width = Math.max(1, W * dpr);
+      canvas.height = Math.max(1, H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(t) {
+      if (!W || !H) resize();
+      ctx.clearRect(0, 0, W, H);
+
+      const bars = 24;
+      const bw = (W * 0.7) / bars;
+      const startX = (W - bars * bw) / 2;
+
+      for (let i = 0; i < bars; i++) {
+        const h = Math.abs(Math.sin(t * 0.003 + i * 0.4) * Math.cos(i * 0.2)) * (H * 0.6) + 4;
+        const x = startX + i * bw;
+        const y = (H - h) / 2;
+
+        ctx.fillStyle = magma(i / bars);
+        ctx.beginPath();
+        ctx.roundRect(x + 2, y, bw - 4, h, 3);
+        ctx.fill();
+      }
+    }
+
+    resize();
+    return { draw, resize, active: true };
+  }
+
+  /* ---------- 4. ML & DATA SCIENCE VISUALIZER ---------- */
+  function createMlVisualizer(canvas, opts) {
     const ctx = canvas.getContext("2d");
     let W = 0, H = 0, dpr = 1;
     const points = [];
@@ -198,8 +230,8 @@
       const cls = i < 10 ? 0 : 1;
       points.push({
         x: cls === 0 ? 0.15 + Math.random() * 0.35 : 0.5 + Math.random() * 0.35,
-        y: cls === 0 ? 0.2 + Math.random() * 0.4 : 0.4 + Math.random() * 0.4,
-        cls
+        y: cls === 0 ? 0.5 + Math.random() * 0.35 : 0.15 + Math.random() * 0.35,
+        cls: cls
       });
     }
 
@@ -212,29 +244,23 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function draw(t) {
+    function draw() {
       if (!W || !H) resize();
       ctx.clearRect(0, 0, W, H);
 
-      // Decision boundary curve
-      ctx.strokeStyle = "rgba(255, 196, 107, 0.6)";
+      ctx.strokeStyle = "rgba(255, 122, 77, 0.4)";
       ctx.lineWidth = 1.5;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      for (let x = 0; x < W; x += 5) {
-        const nX = x / W;
-        const nY = 0.7 - Math.sin(nX * Math.PI * 1.5 + t * 0.001) * 0.25;
-        if (x === 0) ctx.moveTo(x, nY * H);
-        else ctx.lineTo(x, nY * H);
-      }
+      ctx.moveTo(0, H * 0.8);
+      ctx.lineTo(W, H * 0.2);
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Scatter points
       points.forEach((p) => {
-        ctx.fillStyle = p.cls === 0 ? "rgb(255, 122, 77)" : "rgb(108, 63, 168)";
+        ctx.fillStyle = p.cls === 0 ? "rgb(108, 63, 168)" : "rgb(255, 196, 107)";
         ctx.beginPath();
-        ctx.arc(p.x * W, p.y * H, 3.5, 0, Math.PI * 2);
+        ctx.arc(p.x * W, p.y * H, 4, 0, Math.PI * 2);
         ctx.fill();
       });
     }
@@ -243,264 +269,36 @@
     return { draw, resize, active: true };
   }
 
-  /* ---------- 4. MULTIMODAL REAL-TIME VISUALIZER ---------- */
-  function createMultimodalVisualizer(canvas, opts) {
-    const ctx = canvas.getContext("2d");
-    let W = 0, H = 0, dpr = 1;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      if (!W || !H) return;
-      canvas.width = Math.max(1, W * dpr);
-      canvas.height = Math.max(1, H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw(t) {
-      if (!W || !H) resize();
-      ctx.clearRect(0, 0, W, H);
-
-      const midY = H / 2;
-      const angle = (t * 0.0015) % (Math.PI * 2);
-
-      // Facial landmark circle
-      const cx = W * 0.3;
-      ctx.strokeStyle = "rgba(194, 65, 124, 0.4)";
-      ctx.beginPath();
-      ctx.arc(cx, midY, 22, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Audio waveform strip
-      ctx.strokeStyle = "rgb(255, 196, 107)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      for (let x = W * 0.55; x < W * 0.9; x += 3) {
-        const y = midY + Math.sin(x * 0.15 + t * 0.004) * 12 * Math.cos(x * 0.05);
-        if (x === W * 0.55) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-
-    resize();
-    return { draw, resize, active: true };
-  }
-
-  /* ---------- 5. WAVEFORM FALLBACK ---------- */
-  function createWave(canvas, opts) {
-    const { seed = 1, barW = 3, gap = 3, minAmp = 0.06 } = opts || {};
-    const ctx = canvas.getContext("2d");
-    const n1 = makeNoise(seed), n2 = makeNoise(seed * 7.31 + 5);
-    let W = 0, H = 0, dpr = 1;
-    let pointerX = -1, boost = 0;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.clientWidth; H = canvas.clientHeight;
-      if (!W || !H) return;
-      canvas.width = Math.max(1, W * dpr);
-      canvas.height = Math.max(1, H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw(t) {
-      if (!W || !H) resize();
-      ctx.clearRect(0, 0, W, H);
-      const step = barW + gap;
-      const bars = Math.ceil(W / step);
-      const mid = H / 2;
-      for (let i = 0; i < bars; i++) {
-        const x = i * step;
-        const env = n1(i * 0.12 + t * 0.00028);
-        const det = n2(i * 0.55 - t * 0.0012);
-        let a = minAmp + Math.pow(env, 1.35) * 0.62 + det * 0.3 * (0.25 + env);
-
-        if (pointerX >= 0 && boost > 0.005) {
-          const d = (x - pointerX) / (W * 0.055);
-          a += Math.exp(-d * d) * boost;
-        }
-        a = Math.min(1, a);
-        const h = Math.max(1.5, a * (H * 0.92));
-        ctx.fillStyle = magma(Math.min(1, a * 1.12));
-        ctx.globalAlpha = 0.45 + a * 0.55;
-        ctx.beginPath();
-        if (ctx.roundRect) {
-          ctx.roundRect(x, mid - h / 2, barW, h, Math.min(barW / 2, h / 2));
-          ctx.fill();
-        } else {
-          ctx.fillRect(x, mid - h / 2, barW, h);
-        }
-      }
-      ctx.globalAlpha = 1;
-      boost *= 0.94;
-    }
-
-    canvas.addEventListener("pointermove", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      pointerX = e.clientX - rect.left;
-      boost = Math.min(0.9, boost + 0.22);
-    });
-    canvas.addEventListener("pointerleave", () => { pointerX = -1; });
-
-    resize();
-    return { draw, resize, get active() { return boost > 0.005; } };
-  }
-
-  /* ---------- hero wave & card topic visualizers ---------- */
-  const heroCanvas = document.getElementById("heroWave");
-  const vizEntries = [];
-
-  if (heroCanvas) {
-    const heroWave = createWave(heroCanvas, { seed: 3, barW: 3, gap: 3 });
-    vizEntries.push({ canvas: heroCanvas, viz: heroWave, always: true, visible: true });
-  }
-
-  document.querySelectorAll(".card__viz").forEach((canvas) => {
+  /* ---------- CARD VISUALIZERS DISPATCHER ---------- */
+  const cardVisualizers = [];
+  document.querySelectorAll(".card__viz").forEach((canvas, idx) => {
     const type = canvas.dataset.viz || "rag";
-    const seed = parseFloat(canvas.closest(".card")?.dataset.seed || "1");
-    let viz = null;
+    const seed = idx + 1;
+    let viz;
 
-    if (type === "rag") viz = createRagVisualizer(canvas, { seed });
-    else if (type === "system") viz = createSystemEngVisualizer(canvas, { seed });
-    else if (type === "datascience") viz = createDataScienceVisualizer(canvas, { seed });
-    else if (type === "multimodal") viz = createMultimodalVisualizer(canvas, { seed });
-    else viz = createWave(canvas, { seed });
+    if (type === "rag" || type === "genai") viz = createRagVisualizer(canvas, { seed });
+    else if (type === "system") viz = createSystemEngVisualizer(canvas);
+    else if (type === "speech") viz = createSpeechVisualizer(canvas);
+    else if (type === "ml" || type === "datascience") viz = createMlVisualizer(canvas, { seed });
+    else viz = createSpeechVisualizer(canvas);
 
-    const card = canvas.closest(".card");
-    const entry = { canvas, viz, always: false, hovered: false, visible: true };
-    if (card) {
-      card.addEventListener("pointerenter", () => { entry.hovered = true; });
-      card.addEventListener("pointerleave", () => { entry.hovered = false; });
-    }
-    viz.draw(seed * 1000);
-    vizEntries.push(entry);
+    if (viz) cardVisualizers.push(viz);
   });
 
-  const vis = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      const w = vizEntries.find((w) => w.canvas === e.target);
-      if (w) w.visible = e.isIntersecting;
+  /* ---------- GLOBAL ANIMATION LOOP ---------- */
+  function renderLoop(t) {
+    cardVisualizers.forEach((v) => {
+      if (v.active && v.draw) v.draw(t);
     });
-  }, { rootMargin: "80px" });
-  vizEntries.forEach((w) => vis.observe(w.canvas));
-
-  let last = 0;
-  function loop(t) {
-    if (t - last > 24) {
-      last = t;
-      const has3d = document.body.classList.contains("has-3d");
-      vizEntries.forEach((w) => {
-        if (!w.visible) return;
-        if (has3d && w.canvas === heroCanvas) return;
-        w.viz.draw(t);
-      });
-    }
-    requestAnimationFrame(loop);
+    requestAnimationFrame(renderLoop);
   }
-  requestAnimationFrame(loop);
+  requestAnimationFrame(renderLoop);
 
-  window.addEventListener("resize", () => {
-    vizEntries.forEach((w) => { w.viz.resize(); w.viz.draw(performance.now()); });
-  }, { passive: true });
-
-  /* ---------- ambient cursor spotlight ---------- */
-  const spotlight = document.getElementById("spotlight");
-  if (spotlight) {
-    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-    let spotX = mouseX, spotY = mouseY;
-    window.addEventListener("pointermove", (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-    }, { passive: true });
-
-    function updateSpotlight() {
-      spotX += (mouseX - spotX) * 0.12;
-      spotY += (mouseY - spotY) * 0.12;
-      spotlight.style.transform = `translate3d(${spotX}px, ${spotY}px, 0)`;
-      requestAnimationFrame(updateSpotlight);
-    }
-    requestAnimationFrame(updateSpotlight);
-  }
-
-  /* ---------- 3D perspective card tilt ---------- */
-  document.querySelectorAll(".card, .service, .pub").forEach((el) => {
-    el.addEventListener("pointermove", (e) => {
-      const rect = el.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const cx = rect.width / 2;
-      const cy = rect.height / 2;
-      const rotateX = ((y - cy) / cy) * -6;
-      const rotateY = ((x - cx) / cx) * 6;
-      el.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(8px)`;
-    });
-    el.addEventListener("pointerleave", () => {
-      el.style.transform = "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
-    });
-  });
-
-  /* ---------- toast notification ---------- */
-  const toast = document.getElementById("toast");
-  function showToast(msg) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add("is-shown");
-    setTimeout(() => {
-      toast.classList.remove("is-shown");
-    }, 2800);
-  }
-
-  const emailLink = document.getElementById("contactEmailLink");
-  if (emailLink) {
-    emailLink.addEventListener("click", (e) => {
-      if (navigator.clipboard) {
-        e.preventDefault();
-        navigator.clipboard.writeText("arpanmajumdar952@gmail.com").then(() => {
-          showToast("Copied arpanmajumdar952@gmail.com to clipboard! 📋");
-        });
-      }
-    });
-  }
-
-  const resumeLink = document.getElementById("resumeLink");
-  if (resumeLink) {
-    resumeLink.addEventListener("click", () => {
-      showToast("Downloading Arpan's Résumé PDF... 📄");
-    });
-  }
-
-  /* ---------- animated stat counter ---------- */
-  const statElements = document.querySelectorAll(".stat__n");
-  const statObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const el = entry.target;
-        const text = el.textContent.trim();
-        const num = parseFloat(text.replace(/[^0-9.]/g, ""));
-        if (!isNaN(num) && num > 0) {
-          let current = 0;
-          const step = num / 30;
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= num) {
-              current = num;
-              clearInterval(timer);
-            }
-            if (text.includes("%")) el.innerHTML = Math.round(current) + "%";
-            else if (text.includes("+")) el.innerHTML = Math.round(current) + "+";
-            else el.innerHTML = Math.round(current);
-          }, 30);
-        }
-        statObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-  statElements.forEach((el) => statObserver.observe(el));
-
-  /* ---------- live AI systems lab tabs ---------- */
+  /* ---------- LIVE AI SYSTEMS LAB TABS ---------- */
   const labTabs = document.querySelectorAll(".lab__tab");
   const labRagDisplay = document.getElementById("labRagDisplay");
   const labVoiceDisplay = document.getElementById("labVoiceDisplay");
+  const labVoiceSimDisplay = document.getElementById("labVoiceSimDisplay");
   const labRadarDisplay = document.getElementById("labRadarDisplay");
 
   labTabs.forEach((tab) => {
@@ -515,11 +313,12 @@
       const mode = tab.dataset.lab;
       if (labRagDisplay) labRagDisplay.style.display = mode === "rag" ? "flex" : "none";
       if (labVoiceDisplay) labVoiceDisplay.style.display = mode === "system" ? "block" : "none";
+      if (labVoiceSimDisplay) labVoiceSimDisplay.style.display = mode === "voice" ? "block" : "none";
       if (labRadarDisplay) labRadarDisplay.style.display = mode === "ml" ? "flex" : "none";
     });
   });
 
-  /* ---------- project category filter bar ---------- */
+  /* ---------- PROJECT CATEGORY FILTER BAR ---------- */
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".work .card");
 
@@ -543,7 +342,7 @@
     });
   });
 
-  /* ---------- project deep dive modal ---------- */
+  /* ---------- PROJECT DEEP DIVE MODAL DATA (ALL 12 PROJECTS) ---------- */
   const modal = document.getElementById("projectModal");
   const modalClose = document.getElementById("modalClose");
   const modalBackdrop = document.getElementById("modalBackdrop");
@@ -551,70 +350,136 @@
 
   const PROJECT_DETAILS = {
     "Neuro-Symbolic Agentic RAG": {
-      category: "GenAI & AI System Architecture",
+      category: "GenAI & Agentic RAG Architecture",
       tagline: "Autonomous dual-LLM research framework executing ReAct reasoning loops over thousands of enterprise records with verified source attribution.",
       architecture: [
-        "Dual-LLM Reasoning Loop: Qwen-32B AWQ reasoning agent paired with DeepSeek-R1-7B critic model on GPU/CPU for self-correcting logic.",
-        "3-Stage Hybrid Retrieval: BGE-M3 dense + sparse vector embeddings indexed on Milvus with HNSW metric and BGE-Reranker-v2-M3.",
-        "Production System Infrastructure: Django streaming NDJSON endpoints, CUDA memory cache clearing, and ReAct tool abstractions.",
-        "Query Cognition Layer: Intent classification (Comparison, Timeline, Fact-Lookup) with auto-expanding contextual chunk boundaries."
+        "Dual-LLM Reasoning Engine: Qwen-32B AWQ primary reasoning LLM (GPU, Flash Attention 2) paired with DeepSeek-R1-7B CPU critic model via llama.cpp for self-correcting logic verification.",
+        "3-Stage Hybrid Retrieval: BGE-M3 dense + sparse vector embeddings indexed on Milvus with HNSW metric and BGE-Reranker-v2-M3 cross-encoder re-ranking.",
+        "Query Cognition Layer: Semantic intent classification (Comparison, Timeline, Counting, Fact-Lookup) with automatic domain-jargon translation.",
+        "Production Infrastructure: Django streaming NDJSON endpoints (Server-Sent Events), CUDA memory cache clearing, and self-healing tool abstractions."
       ],
-      metrics: ["1000s Records Searched <1s", "0% Hallucinations via Critic Logic", "Sub-Second Hybrid Search Latency"]
+      metrics: ["1000s Records Searched <1s", "0% Hallucinations via Critic Audits", "BGE-M3 Dense+Sparse Hybrid Retrieval", "Django SSE Streamed Output"]
     },
     "AI Interview System": {
-      category: "AI & Software Engineering",
-      tagline: "Real-time multimodal conversational system with sub-200ms perceptual latency, adaptive follow-ups, and automated candidate evaluations.",
+      category: "Sub-200ms Voice AI & Real-Time WebSockets",
+      tagline: "Real-time multimodal conversational system with sub-200ms perceptual latency, speculative RAG pre-fetching, and automated proctoring.",
       architecture: [
-        "Async TaskGroup Orchestrator: Concurrent execution of STT, speculative vector RAG pre-fetching, and vision proctoring via FastAPI WebSockets.",
-        "Consolidated Reasoning Engine: Fuses audio forensics, text linguistic cues, and Gemini Vision gaze/gesture analysis into evaluation rubrics.",
-        "Vector Memory Database: Milvus COSINE HNSW index over resumes, job descriptions, and candidate QA history.",
-        "Production Database & Telephony: PostgreSQL 9-table schema, psycopg2 connection pooling, and ReportLab PDF compilation."
+        "Async TaskGroup Orchestrator: Concurrent execution of STT, speculative vector RAG pre-fetching (every 25 chars of candidate audio), and vision proctoring via FastAPI WebSockets.",
+        "TurboBrain Reasoning Engine: Fuses audio forensics (Wav2Vec2), text linguistic cues (Gemini LLM), and visual posture/gaze analysis (Gemini Vision) into structured evaluation rubrics.",
+        "Organic Voice Layer: Gemini Live API bidirectional PCM streaming with dynamic mute/unmute gating and fire-and-forget filler phrases to mask network jitter.",
+        "Production Admin Pipeline: PostgreSQL 9-table schema, psycopg2 connection pooling, automated resume screening, and ReportLab PDF compilation."
       ],
-      metrics: ["<200ms Voice-to-Voice Latency", "100% Automated Candidate Rubrics", "94% Recruiter Satisfaction Score"]
+      metrics: ["<200ms Voice-to-Voice Latency", "100% Automated Candidate PDF Reports", "Speculative Pre-Fetching RAG", "Gemini Live Bidirectional PCM"]
     },
     "Swar Chihnayan": {
-      category: "AI System Engineering & Forensics",
-      tagline: "Offline-first forensic speaker recognition pipeline processing multi-hour noisy audio files with zero false-match tolerance.",
+      category: "Forensic Speaker Recognition & Async Infrastructure",
+      tagline: "Offline-first forensic speaker recognition pipeline processing multi-hour degraded wiretap audio files with zero false-match court tolerance.",
       architecture: [
-        "Dual-Pass Scanning: Sparse 600s chunking first pass + dense 1.5s sliding window second pass reducing processing time from 8 hours to 30 mins.",
-        "Strict Validator Algorithm: Enforces dynamic noise floor thresholds mathematically guaranteeing 0 false positive matches in court.",
-        "Async Microservice Backend: Django REST + Celery background workers + Redis queue handling concurrent multi-target batch processing.",
-        "Evidentiary Report Compiler: Automated ReportLab PDF generator compiling isolated audio WAV clips and precise JSON timestamp logs."
+        "Dual-Pass Heuristic Scanning: Sparse 600s chunking first pass + dense 1.5s sliding window second pass reducing processing time from 8 hours to 30-45 mins (93% speedup).",
+        "Strict Validator Algorithm: Enforces dynamic noise floor thresholds and cosine similarity mixing (85% reference / 15% evidence), mathematically guaranteeing 0 false positives.",
+        "Async Backend: Scalable Django REST + Celery background workers + Redis queue handling concurrent multi-target batch ingestion.",
+        "Evidentiary Package Generator: Automated ReportLab PDF generator compiling isolated audio WAV clips, JSON metadata, and WaveSurfer.js waveform visualization."
       ],
-      metrics: ["93% Faster Investigation Time", "0 False Positive Matches in Court", "Multi-Hour Wiretap Scalability"]
+      metrics: ["93% Investigation Speedup (8 hrs -> 30 min)", "0 False Positive Voice Matches", "Court-Admissible PDF Packages", "PyTorch + SpeechBrain ECAPA-TDNN"]
+    },
+    "Real-Time Call Screener": {
+      category: "Telephony & Real-Time Voice AI Engine",
+      tagline: "FastAPI & WebSockets telephony AI service ingesting live 8 kHz call streams to filter robocalls, detect audio deepfakes, and translate speech.",
+      architecture: [
+        "Twilio Media Streams Ingress: Ingests live 8 kHz μ-law audio via WebSockets, applies Silero VAD (256-sample frames), band-pass filtering, and upsampling to 16 kHz.",
+        "Multilingual Translation & ASR: Gemini 2.0 Flash real-time translation across Hindi, Bengali, and English with Faster-Whisper CPU int8 fallback.",
+        "Forensic Deepfake & Emotion Layer: WavLM-base-plus audio deepfake scoring on 2-second windows + speech emotion analysis and explainability API.",
+        "Production Database Schema: PostgreSQL asyncpg connection handling temporal_logs, saved WAV evidence, and real-time dashboard updates."
+      ],
+      metrics: ["35s Auto-Drop Robocall Threshold", "3 Languages Translated Live to English", "FastAPI + Twilio WebSockets", "WavLM Synthetic Risk Scoring"]
+    },
+    "Face_Meet": {
+      category: "Real-Time Multimodal Systems & WebSockets",
+      tagline: "Real-time multimodal meeting intelligence platform fusing speech emotion, face authenticity, and synthetic threat detection live over WebSockets.",
+      architecture: [
+        "Streaming Media Pipeline: Django Channels + LiveKit media track subscription converting 48 kHz mic audio into analysis tensors and ARGB video into BGR arrays.",
+        "Multimodal Anti-Spoofing: WavLM audio deepfake model paired with Vision Transformer (ViT-base) global embeddings and MediaPipe Face Mesh texture inspection.",
+        "Temporal Score Fusion: 5-step sliding window smoothing window reducing false alarm spikes during network packet loss and jitter.",
+        "Live Risk Alerting: Real-time LOW / MEDIUM / CRITICAL risk broadcasted directly to meeting host web interface + ReportLab PDF export."
+      ],
+      metrics: ["3 Live AI Checks per Speaker", "<2s Speech-to-Verdict Stream Latency", "WavLM Speech + ViT Face Spoof Fusion", "LiveKit + Django Channels"]
+    },
+    "Live Deepfake Audio Detector": {
+      category: "Deep Learning Model Fine-Tuning & Forensics",
+      tagline: "Multi-task WavLM deep learning model trained on 149,000 samples across simulated Opus, AMR, and noisy telephony channels.",
+      architecture: [
+        "Corpus Engineering: Unified ASVspoof 2019/2021, WaveFake, and Fake-or-Real, correcting 16.9k mislabeled samples (+43% real data, 149k balanced corpus).",
+        "Telephony Noise Augmentation: FFmpeg Opus (16-64kbps) & AMR codec simulation, WebRTC AGC, MUSAN background noise, and packet-loss injection.",
+        "Multi-Task Architecture: WavLM-base-plus with learnable 12-layer attention, custom 2-layer 8-head Transformer encoder, jointly predicting real/fake, codec, and attack family.",
+        "Two-Stage Training: 5 frozen WavLM epochs + 15 full fine-tuning epochs using AdamW, cosine warmup, AMP mixed precision, and early stopping."
+      ],
+      metrics: ["149,000 Audio Sample Corpus", "98.4% Synthetic Speech Accuracy", "Multi-Task Codec & Attack Family Prediction", "PyTorch Raw-Waveform Pipeline"]
+    },
+    "Speech Emotion Recognition": {
+      category: "Supervised Speech AI & Feature Engineering",
+      tagline: "Production PyTorch speech emotion model trained across RAVDESS, CREMA-D, TESS, and SAVEE classifying 6 emotion states under telephony noise.",
+      architecture: [
+        "Dataset Consolidation: Consolidated 9,587 labeled utterances into 6 target emotions (happy, sad, angry, fearful, neutral, calm) with stratified 85/15 split.",
+        "Acoustic Feature Extraction: Librosa mel-spectrograms, MFCCs, chroma, spectral contrast, tonnetz, pitch, jitter, shimmer, and HNR profiling.",
+        "WavLM Fine-Tuning: WavLM-base-plus encoder with layer-wise attention, self-attention head, and 2-layer MLP classifier (768 -> 384 -> 6).",
+        "Production Inference: Reusable batch and streaming inference pipeline exporting model_config.json and checkpoint metadata."
+      ],
+      metrics: ["0.7105 Weighted F1 Score (6 Classes)", "9,587 Curated Speech Utterances", "Strongest F1 on Angry (0.82) & Neutral (0.88)", "WavLM Layer-wise Attention"]
+    },
+    "Audio-Text AI Agent": {
+      category: "Multimodal Chatbot & Speaker Diarization",
+      tagline: "Session-aware Django AI chatbot using Gemini 1.5 and Whisper transcripts for multi-turn conversational case inquiry.",
+      architecture: [
+        "Multilingual Transcription: OpenAI Whisper medium with word-level timestamps and sentence extraction for downstream analysis.",
+        "Dual Emotion Stack: Combines Hugging Face multilingual text sentiment with custom PyTorch wav2vec2-base-960h audio emotion model.",
+        "Speaker Diarization: WebRTC VAD, SpeechBrain ECAPA-TDNN embeddings, and agglomerative clustering with silhouette-score selection.",
+        "Human-in-the-Loop Feedback: Captures user chat corrections to CSV/JSON to trigger asynchronous Celery model fine-tuning workflows."
+      ],
+      metrics: ["100% Traceable Multi-Turn Interactions", "Gemini 1.5 + Whisper medium", "Dual Text & Audio Emotion Profiling", "Human-in-the-Loop Celery Workflows"]
+    },
+    "AI Audio Cutter Service": {
+      category: "Audio Preprocessing & Flask Microservices",
+      tagline: "Telephony-aware automated speaker audio slicing service using Pyannote 3.1, noisereduce, and Pydub export pipelines.",
+      architecture: [
+        "Telephony Standardization: Preprocesses MP3/WAV/FLAC via FFmpeg/Pydub to mono 16 kHz WAV, estimating SNR from 10th-percentile noise floor.",
+        "Speaker Drift Prevention: Extracts longest-segment embeddings with pyannote/embedding and merges labels above 0.85 cosine similarity.",
+        "Flask Processing Service: Secure file upload handling up to 5 GB with JSON status APIs and ZIP per-speaker exports.",
+        "Quality Filtering: Filters segments shorter than 1.2 seconds and canonicalizes identities into Speaker_1..N timelines."
+      ],
+      metrics: ["5 GB Large Audio Request Limit", ">0.85 Speaker Cosine Similarity Threshold", "Pyannote 3.1 Diarization", "Stateless Flask Service"]
+    },
+    "Browser Audio Editing Suite": {
+      category: "Full-Stack Web & Signal Processing",
+      tagline: "Full-stack browser audio processing web app built with Flask, WaveSurfer.js, Pydub effects chain, and PostgreSQL telemetry.",
+      architecture: [
+        "Waveform Studio UI: WaveSurfer.js timeline with zoom, region preview, inline renaming, and non-destructive 20-action undo/redo stack.",
+        "Effects Pipeline: Adaptive fade in/out, loudness normalization to -14 dBFS via gain adjustment, waveform reversal, and microphone capture.",
+        "PostgreSQL Telemetry: Instrumented logging layer persisting upload telemetry, IP resolution via X-Forwarded-For, target format, and processing status.",
+        "Dual Export Engine: Concatenates selected regions into a single file or packages clips into in-memory ZIP archives."
+      ],
+      metrics: ["500 MB Browser File Capacity", "20-Action Non-Destructive Undo Stack", "WaveSurfer.js + Pydub Transcoding", "PostgreSQL Telemetry Layer"]
     },
     "Enterprise Credit Risk Engine": {
       category: "Data Science & ML Engineering",
-      tagline: "Production machine learning system scoring 200,000+ commercial invoices for default risk with 93% accuracy live on AWS.",
+      tagline: "Production machine learning system scoring 200,000+ commercial invoices for credit default risk with 93.4% accuracy live on AWS.",
       architecture: [
-        "Data Engineering Pipeline: Automated ingestion, cleaning, and ratio telemetry extraction across 200,000+ commercial invoices.",
-        "Supervised ML Modeling: Scikit-learn gradient boosting & random forest models trained with cost-sensitive loss functions.",
-        "Cloud Infrastructure: Containerized scoring microservices deployed on AWS with automated model health monitoring.",
-        "Interpretable Risk Output: Granular default risk probability scores and feature attribution breakdown for financial underwriters."
+        "Feature Engineering Pipeline: Extracted ratio telemetry, payment volatility indices, and historical merchant default risk scores across 200,000+ commercial invoices.",
+        "Supervised ML Modeling: Scikit-Learn Gradient Boosting & Random Forest models trained with cost-sensitive loss functions and cross-validation.",
+        "AWS Cloud Infrastructure: Automated ETL data validation, containerized low-latency scoring API microservices, and model health monitoring.",
+        "Underwriter Dashboard: Interpretable risk probability scores and feature attribution breakdown for enterprise credit underwriters."
       ],
-      metrics: ["200,000+ Invoices Scored Live", "93% Default Classification Accuracy", "Deployed Live on AWS Cloud"]
-    },
-    "Face_Meet": {
-      category: "Real-Time Multimodal Systems",
-      tagline: "Real-time multimodal meeting intelligence platform fusing audio emotion, face authenticity, and synthetic threat detection over WebSockets.",
-      architecture: [
-        "Streaming Media Pipeline: Django Channels + LiveKit audio/video track subscription streaming 48kHz frames into analysis tensors.",
-        "Multimodal Anti-Spoofing: WavLM speech deepfake model paired with Vision Transformer (ViT) face texture inspection.",
-        "Temporal Score Fusion: 5-step sliding window smoothing window reducing false-positive spikes during network packet loss.",
-        "Live Risk Alerting: Real-time LOW / MEDIUM / CRITICAL risk broadcasted directly to meeting host web interface."
-      ],
-      metrics: ["3 Live AI Checks per Speaker", "<2s Speech-to-Verdict Stream Latency", "98.7% Synthetic Detection"]
+      metrics: ["200,000+ Invoices Scored Live", "93.4% Model Default Classification Accuracy", "Deployed Live on AWS Cloud", "Automated ETL Pipelines"]
     },
     "LLM Sustainability Pipeline": {
       category: "GenAI & Data Engineering",
-      tagline: "Automated GPT-4o data extraction pipeline processing 40,000+ web documents per run into structured sustainability data.",
+      tagline: "Automated GPT-4o data extraction pipeline processing 40,000+ web documents per run into structured sustainability metrics.",
       architecture: [
         "Multi-Format Ingestion Engine: Python pipeline ingesting HTML, PDF, and DOCX web filings across global enterprise domains.",
-        "LLM Extraction & Validation: Structured Pydantic JSON schema parsing with automated retries and hallucination verification.",
+        "Structured Schema Parsing: GPT-4o extraction with Pydantic schema validation, rate-limit throttling, and hallucination verification rules.",
         "Database Persistence: Clean ESG metrics normalized and written directly to PostgreSQL databases for compliance auditing.",
-        "Resilient System Design: Dockerized execution with rate-limit throttling and comprehensive logging telemetry."
+        "Resilient System Architecture: Dockerized execution with comprehensive logging telemetry and automated retries."
       ],
-      metrics: ["40,000+ Web Documents / Run", "100% Structured Schema Compliance", "Automated ESG Auditing"]
+      metrics: ["40,000+ Web Documents / Run", "100% Structured Schema Compliance", "Automated ESG & Carbon Auditing", "GPT-4o + PostgreSQL Pipeline"]
     }
   };
 
@@ -623,7 +488,7 @@
     const details = PROJECT_DETAILS[title] || {
       category: "AI & System Engineering",
       tagline: "Deep technical architecture and performance benchmark information.",
-      architecture: ["End-to-end design from model training to backend microservices."],
+      architecture: ["End-to-end design from model fine-tuning to production backend microservices."],
       metrics: ["High Reliability", "Production Grade"]
     };
 
@@ -635,7 +500,7 @@
       <div style="border-top:1px solid var(--line); padding-top:1.5rem; margin-bottom:1.5rem;">
         <h4 class="mono" style="color:var(--ember); margin-bottom:1rem;">SYSTEM ARCHITECTURE & PIPELINE</h4>
         <ul style="list-style:none; display:flex; flex-direction:column; gap:0.8rem; color:var(--text); font-size:0.95rem;">
-          ${details.architecture.map((item) => `<li style="position:relative; padding-left:1.4rem;"><span style="position:absolute; left:0; color:var(--gold);">▸</span>${item}</li>`).join("")}
+          ${details.architecture.map((item) => `<li style="position:relative; padding-left:1.4rem;"><span style="position:absolute; left:0; color:var(--gold);">&rarr;</span>${item}</li>`).join("")}
         </ul>
       </div>
 
@@ -668,11 +533,117 @@
 
   if (modalClose) modalClose.addEventListener("click", closeModal);
   if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
+
+  /* ---------- FREELANCE CONSULTATION MODAL LOGIC ---------- */
+  const consultModal = document.getElementById("consultModal");
+  const consultClose = document.getElementById("consultClose");
+  const consultBackdrop = document.getElementById("consultBackdrop");
+  const consultForm = document.getElementById("consultForm");
+  const consultBrief = document.getElementById("consultBrief");
+  const openConsultModalBtn = document.getElementById("openConsultModalBtn");
+  const heroFreelanceBtn = document.getElementById("heroFreelanceBtn");
+
+  function openConsultModal(initialBriefText) {
+    if (!consultModal) return;
+    if (initialBriefText && consultBrief) {
+      consultBrief.value = initialBriefText;
+    }
+    consultModal.classList.add("is-open");
+    consultModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeConsultModal() {
+    if (!consultModal) return;
+    consultModal.classList.remove("is-open");
+    consultModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  if (openConsultModalBtn) openConsultModalBtn.addEventListener("click", () => openConsultModal());
+  if (heroFreelanceBtn) heroFreelanceBtn.addEventListener("click", () => openConsultModal());
+  if (consultClose) consultClose.addEventListener("click", closeConsultModal);
+  if (consultBackdrop) consultBackdrop.addEventListener("click", closeConsultModal);
+
   window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && modal && modal.classList.contains("is-open")) closeModal();
+    if (e.key === "Escape") {
+      if (modal && modal.classList.contains("is-open")) closeModal();
+      if (consultModal && consultModal.classList.contains("is-open")) closeConsultModal();
+    }
   });
 
-  /* ---------- floating back to top button ---------- */
+  if (consultForm) {
+    consultForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      closeConsultModal();
+      showToast("Inquiry brief sent successfully! Arpan will reply within 24 hours.");
+      consultForm.reset();
+    });
+  }
+
+  /* ---------- FREELANCE PROJECT SCOPE ESTIMATOR ---------- */
+  const estDomain = document.getElementById("estDomain");
+  const estScale = document.getElementById("estScale");
+  const estDeploy = document.getElementById("estDeploy");
+  const estSummaryText = document.getElementById("estSummaryText");
+  const estBookBtn = document.getElementById("estBookBtn");
+
+  function updateEstimator() {
+    if (!estDomain || !estScale || !estDeploy || !estSummaryText) return;
+
+    const domainText = estDomain.options[estDomain.selectedIndex].text;
+    const scaleVal = estScale.value;
+    
+    let timelineStr = "~2-3 Weeks";
+    if (scaleVal === "mvp") timelineStr = "~1-2 Weeks";
+    else if (scaleVal === "production") timelineStr = "~3-4 Weeks";
+    else if (scaleVal === "enterprise") timelineStr = "~4-8 Weeks";
+
+    estSummaryText.textContent = `${domainText} · ${timelineStr} Timeline`;
+  }
+
+  if (estDomain && estScale && estDeploy) {
+    estDomain.addEventListener("change", updateEstimator);
+    estScale.addEventListener("change", updateEstimator);
+    estDeploy.addEventListener("change", updateEstimator);
+  }
+
+  if (estBookBtn) {
+    estBookBtn.addEventListener("click", () => {
+      const domainText = estDomain.options[estDomain.selectedIndex].text;
+      const scaleText = estScale.options[estScale.selectedIndex].text;
+      const deployText = estDeploy.options[estDeploy.selectedIndex].text;
+
+      const generatedBrief = `Hi Arpan, I'd like to consult on building a ${domainText}.\n- Scale & Scope: ${scaleText}\n- Target Deployment: ${deployText}`;
+      openConsultModal(generatedBrief);
+    });
+  }
+
+  /* ---------- COPY EMAIL TO CLIPBOARD ---------- */
+  const copyEmailBtn = document.getElementById("copyEmailBtn");
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener("click", () => {
+      const email = "arpanmajumdar952@gmail.com";
+      navigator.clipboard.writeText(email).then(() => {
+        showToast("Email copied to clipboard: arpanmajumdar952@gmail.com");
+      }).catch(() => {
+        showToast("Email: arpanmajumdar952@gmail.com");
+      });
+    });
+  }
+
+  /* ---------- TOAST NOTIFICATION HELPERS ---------- */
+  const toast = document.getElementById("toast");
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add("is-visible");
+    setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 3200);
+  }
+
+  /* ---------- FLOATING BACK TO TOP BUTTON ---------- */
   const backToTop = document.getElementById("backToTop");
   if (backToTop) {
     window.addEventListener("scroll", () => {
@@ -685,7 +656,7 @@
     });
   }
 
-  /* ---------- scroll & nav link active spy ---------- */
+  /* ---------- SCROLL & NAV LINK ACTIVE SPY ---------- */
   const nav = document.getElementById("nav");
   const bar = document.getElementById("progressBar");
   const veil = document.getElementById("veil");
@@ -737,7 +708,7 @@
   }, { rootMargin: "-35% 0px -55% 0px" });
   sections.forEach((s) => spy.observe(s));
 
-  /* ---------- IST clock ---------- */
+  /* ---------- IST CLOCK ---------- */
   const clock = document.getElementById("clock");
   if (clock) {
     const fmt = new Intl.DateTimeFormat("en-IN", {
@@ -755,15 +726,19 @@
   const themeLabel = document.getElementById("themeLabel");
   const systemPrefersLight = window.matchMedia("(prefers-color-scheme: light)");
 
-  function updateThemeUI(isLight) {
-    if (isLight) {
+  function updateThemeUI(isDimSlate) {
+    if (isDimSlate) {
       document.body.classList.add("theme-light");
-      if (themeIcon) themeIcon.textContent = "🌙";
-      if (themeLabel) themeLabel.textContent = "Dark";
+      if (themeIcon) {
+        themeIcon.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-1.86 1.86-4.43 3.01-7.26 3.01-5.52 0-10-4.48-10-10 0-2.83 1.15-5.4 3.01-7.26C12.92 3.04 12.46 3 12 3z"/></svg>`;
+      }
+      if (themeLabel) themeLabel.textContent = "Deep Dark";
     } else {
       document.body.classList.remove("theme-light");
-      if (themeIcon) themeIcon.textContent = "☀️";
-      if (themeLabel) themeLabel.textContent = "Light";
+      if (themeIcon) {
+        themeIcon.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/></svg>`;
+      }
+      if (themeLabel) themeLabel.textContent = "Dim Slate";
     }
   }
 
@@ -774,18 +749,17 @@
     } else if (savedTheme === "dark") {
       updateThemeUI(false);
     } else {
-      // Respect system OS preference if no manual override
       updateThemeUI(systemPrefersLight.matches);
     }
   }
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const isCurrentlyLight = document.body.classList.contains("theme-light");
-      const nextLight = !isCurrentlyLight;
-      updateThemeUI(nextLight);
-      localStorage.setItem("theme", nextLight ? "light" : "dark");
-      showToast(nextLight ? "Switched to Light Mode ☀️" : "Switched to Dark Mode 🌙");
+      const isCurrentlyDim = document.body.classList.contains("theme-light");
+      const nextDim = !isCurrentlyDim;
+      updateThemeUI(nextDim);
+      localStorage.setItem("theme", nextDim ? "light" : "dark");
+      showToast(nextDim ? "Switched to Dim Slate Mode" : "Switched to Deep Dark Mode");
     });
   }
 

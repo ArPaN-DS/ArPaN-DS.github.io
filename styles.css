@@ -33,28 +33,28 @@
   --w: 76rem;
 }
 
-/* ---------- LIGHT MODE THEME ---------- */
+/* ---------- LIGHTER DARK MODE THEME (DIM SLATE) ---------- */
 body.theme-light {
-  --ink: #f7f6f9;
-  --ink-2: #ffffff;
-  --line: rgba(20, 18, 30, 0.15);
-  --line-strong: rgba(108, 63, 168, 0.3);
-  --text: #14121e;
-  --muted: #3b3648;
-  --faint: #595368;
+  --ink: #1a1826;
+  --ink-2: #242135;
+  --line: rgba(243, 238, 228, 0.14);
+  --line-strong: rgba(243, 238, 228, 0.28);
+  --text: #f5f2eb;
+  --muted: #c4bee0;
+  --faint: #9a93ae;
 
-  --violet: #5c2f98;
-  --magenta: #b2316c;
-  --ember: #d84a1d;
-  --gold: #9e6400;
+  --violet: #7b4bbd;
+  --magenta: #d44d8b;
+  --ember: #ff8559;
+  --gold: #ffcc7a;
 
-  --glass: rgba(255, 255, 255, 0.92);
-  --glass-strong: rgba(255, 255, 255, 0.97);
-  background-color: #f7f6f9 !important;
-  color: #14121e !important;
+  --glass: rgba(36, 33, 53, 0.75);
+  --glass-strong: rgba(26, 24, 38, 0.90);
+  background-color: #1a1826 !important;
+  color: #f5f2eb !important;
 }
 
-/* Base elements & Typography */
+/* Base elements & Typography in Lighter Dark Mode */
 body.theme-light,
 body.theme-light .hero__title,
 body.theme-light .hero__sub,
@@ -79,7 +79,7 @@ body.theme-light .modal__card,
 body.theme-light .modal__card h2,
 body.theme-light .modal__card p,
 body.theme-light .modal__card li {
-  color: #14121e !important;
+  color: #f5f2eb !important;
 }
 
 body.theme-light .hero__eyebrow,
@@ -90,25 +90,25 @@ body.theme-light .xp__when,
 body.theme-light .pub__venue,
 body.theme-light .more__label,
 body.theme-light .card__inspect-hint {
-  color: #5c2f98 !important;
+  color: #ffcc7a !important;
   font-weight: 600;
 }
 
 body.theme-light .hero__sub strong,
 body.theme-light .stat__n,
 body.theme-light .xp__what span {
-  color: #d84a1d !important;
+  color: #ff8559 !important;
   font-weight: 600;
 }
 
-/* Backgrounds & Cards */
+/* Backgrounds & Cards in Lighter Dark Mode */
 body.theme-light #veil {
-  background: radial-gradient(circle at 50% 30%, rgba(247, 246, 249, 0.25) 0%, rgba(247, 246, 249, 0.96) 70%) !important;
+  background: radial-gradient(circle at 50% 30%, rgba(26, 24, 38, 0.4) 0%, rgba(26, 24, 38, 0.94) 70%) !important;
 }
 
 body.theme-light .nav {
-  background: rgba(247, 246, 249, 0.92);
-  border-bottom: 1px solid rgba(20, 18, 30, 0.12);
+  background: rgba(26, 24, 38, 0.90);
+  border-bottom: 1px solid rgba(243, 238, 228, 0.12);
 }
 
 body.theme-light .card,
@@ -118,89 +118,87 @@ body.theme-light .xp__item,
 body.theme-light .ai-lab,
 body.theme-light .more__item,
 body.theme-light .modal__card {
-  background: #ffffff !important;
-  border-color: rgba(20, 18, 30, 0.14) !important;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.12) !important;
+  background: #242135 !important;
+  border-color: rgba(243, 238, 228, 0.16) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.35) !important;
 }
 
-/* AI Systems Lab in Light Mode */
+/* AI Systems Lab in Lighter Dark Mode */
 body.theme-light .ai-lab {
-  background: #ffffff !important;
-  border-color: rgba(20, 18, 30, 0.14) !important;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.12) !important;
+  background: #242135 !important;
+  border-color: rgba(243, 238, 228, 0.16) !important;
 }
 
 body.theme-light .lab__header {
-  background: #f7f6f9 !important;
-  border-bottom: 1px solid rgba(20, 18, 30, 0.12) !important;
+  background: #1a1826 !important;
+  border-bottom: 1px solid rgba(243, 238, 228, 0.14) !important;
 }
 
 body.theme-light .lab__title {
-  color: #14121e !important;
+  color: #f5f2eb !important;
 }
 
 body.theme-light .lab__tabs {
-  background: #ffffff !important;
-  border: 1px solid rgba(20, 18, 30, 0.16) !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  background: #242135 !important;
+  border: 1px solid rgba(243, 238, 228, 0.16) !important;
 }
 
 body.theme-light .lab__tab {
   background: transparent !important;
   border: none !important;
-  color: #4a455a !important;
+  color: #c4bee0 !important;
   font-weight: 600;
 }
 
 body.theme-light .lab__tab:hover {
-  color: #5c2f98 !important;
+  color: #ffcc7a !important;
 }
 
 body.theme-light .lab__tab.is-active {
   background: var(--grad) !important;
   color: #ffffff !important;
   border-color: transparent !important;
-  box-shadow: 0 4px 14px rgba(108, 63, 168, 0.3) !important;
+  box-shadow: 0 4px 14px rgba(123, 75, 189, 0.4) !important;
 }
 
-/* Filter Bar in Light Mode */
+/* Filter Bar in Lighter Dark Mode */
 body.theme-light .filter-bar {
-  background: rgba(20, 18, 30, 0.06) !important;
-  border: 1px solid rgba(20, 18, 30, 0.12) !important;
+  background: rgba(36, 33, 53, 0.8) !important;
+  border: 1px solid rgba(243, 238, 228, 0.16) !important;
 }
 
 body.theme-light .filter-btn {
   background: transparent !important;
-  color: #4a455a !important;
+  color: #c4bee0 !important;
   border: none !important;
   font-weight: 600;
 }
 
 body.theme-light .filter-btn:hover {
-  color: #5c2f98 !important;
+  color: #ffcc7a !important;
 }
 
 body.theme-light .filter-btn.is-active {
-  background: #ffffff !important;
-  color: #5c2f98 !important;
-  border: 1px solid rgba(92, 47, 152, 0.3) !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  background: #242135 !important;
+  color: #ffcc7a !important;
+  border: 1px solid rgba(255, 204, 122, 0.4) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
 }
 
 body.theme-light .lab__viewport,
 body.theme-light .scan-display,
 body.theme-light .rag-display,
 body.theme-light .radar-display {
-  background: #ffffff !important;
-  border: 1px solid rgba(20, 18, 30, 0.12) !important;
+  background: #1a1826 !important;
+  border: 1px solid rgba(243, 238, 228, 0.14) !important;
 }
 
 body.theme-light .rag__input-bar,
 body.theme-light .rag__node,
 body.theme-light .radar__speaker,
 body.theme-light .topo-node {
-  background: #f7f6f9 !important;
-  border-color: rgba(20, 18, 30, 0.14) !important;
+  background: #242135 !important;
+  border-color: rgba(243, 238, 228, 0.16) !important;
 }
 
 body.theme-light .rag__query,
@@ -208,14 +206,15 @@ body.theme-light .radar__status span,
 body.theme-light .topo-node__title,
 body.theme-light .topo-node__sub,
 body.theme-light .scan__metric-val {
-  color: #14121e !important;
+  color: #f5f2eb !important;
 }
 
-/* Contact & Footer in Light Mode */
+/* Contact & Footer in Lighter Dark Mode */
 body.theme-light .contact__email {
-  color: #d84a1d !important;
-  border-bottom-color: rgba(216, 74, 29, 0.4) !important;
+  color: #ff8559 !important;
+  border-bottom-color: rgba(255, 133, 89, 0.4) !important;
 }
+
 
 body.theme-light .contact__email:hover {
   color: #5c2f98 !important;
@@ -1780,6 +1779,128 @@ body.has-3d .hero__hint { position: absolute; bottom: 2.2rem; left: var(--pad); 
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+
+/* ============================================================
+   FREELANCE SERVICES & CONSULTATION ESTIMATOR STYLES
+   ============================================================ */
+
+.offering-card {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.offering-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold) !important;
+  box-shadow: 0 12px 30px -10px rgba(255, 196, 107, 0.2);
+}
+
+.estimator-box {
+  background: var(--ink-2) !important;
+  transition: border-color 0.3s ease;
+}
+.estimator-box:hover {
+  border-color: var(--gold) !important;
+}
+
+.estimator-form select {
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.estimator-form select:focus {
+  border-color: var(--ember) !important;
+  box-shadow: 0 0 0 3px rgba(255, 122, 77, 0.2);
+}
+
+/* Consultation Modal Styling */
+#consultModal .modal__card {
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+#consultForm input:focus,
+#consultForm textarea:focus {
+  outline: none;
+  border-color: var(--ember) !important;
+  box-shadow: 0 0 0 3px rgba(255, 122, 77, 0.2);
+}
+
+/* Floating Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  background: rgba(18, 16, 26, 0.95);
+  border: 1px solid var(--gold);
+  color: var(--text);
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 15px rgba(255, 196, 107, 0.3);
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Floating Back-to-Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 9900;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* Light Theme Overrides for Freelance & Estimator */
+body.theme-light .offering-card,
+body.theme-light .estimator-box,
+body.theme-light .estimator-result {
+  background: #ffffff !important;
+  border-color: rgba(20, 18, 30, 0.14) !important;
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.08) !important;
+}
+body.theme-light .estimator-form select,
+body.theme-light #consultForm input,
+body.theme-light #consultForm textarea {
+  background: #f7f6f9 !important;
+  border-color: rgba(20, 18, 30, 0.18) !important;
+  color: #14121e !important;
+}
+body.theme-light .toast {
+  background: #ffffff !important;
+  color: #14121e !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+}
+
 
 
 
