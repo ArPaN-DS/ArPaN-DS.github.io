@@ -294,12 +294,57 @@
   }
   requestAnimationFrame(renderLoop);
 
-  /* ---------- LIVE AI SYSTEMS LAB TABS ---------- */
+  /* ---------- SPOTLIGHT MOUSE TRACKER ---------- */
+  const spotlight = document.getElementById("spotlight");
+  if (spotlight) {
+    window.addEventListener("pointermove", (e) => {
+      spotlight.style.transform = `translate(${e.clientX - 250}px, ${e.clientY - 250}px)`;
+    }, { passive: true });
+  }
+
+  /* ---------- CARD 3D TILT & ILLUMINATION ---------- */
+  const cards = document.querySelectorAll(".card, .service, .offering-card");
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -4;
+      const rotateY = ((x - centerX) / centerX) * 4;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "none";
+    });
+  });
+
+  /* ---------- LIVE AI SYSTEMS LAB TABS & TYPEWRITER ---------- */
   const labTabs = document.querySelectorAll(".lab__tab");
   const labRagDisplay = document.getElementById("labRagDisplay");
   const labVoiceDisplay = document.getElementById("labVoiceDisplay");
   const labVoiceSimDisplay = document.getElementById("labVoiceSimDisplay");
   const labRadarDisplay = document.getElementById("labRadarDisplay");
+  const ragTypedQuery = document.getElementById("ragTypedQuery");
+
+  let typeInterval = null;
+  function typeWriterEffect(text) {
+    if (!ragTypedQuery) return;
+    clearInterval(typeInterval);
+    ragTypedQuery.textContent = "";
+    let i = 0;
+    typeInterval = setInterval(() => {
+      if (i < text.length) {
+        ragTypedQuery.textContent += text.charAt(i);
+        i++;
+      } else {
+        clearInterval(typeInterval);
+      }
+    }, 28);
+  }
 
   labTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -315,6 +360,10 @@
       if (labVoiceDisplay) labVoiceDisplay.style.display = mode === "system" ? "block" : "none";
       if (labVoiceSimDisplay) labVoiceSimDisplay.style.display = mode === "voice" ? "block" : "none";
       if (labRadarDisplay) labRadarDisplay.style.display = mode === "ml" ? "flex" : "none";
+
+      if (mode === "rag") {
+        typeWriterEffect("Qwen-32B (Reasoner) -> BGE-M3 (Hybrid Vector Search) -> DeepSeek-R1 (Critic Verification)");
+      }
     });
   });
 
@@ -331,7 +380,7 @@
       projectCards.forEach((card) => {
         const cardCat = card.dataset.category || "";
         if (category === "all" || cardCat.includes(category)) {
-          card.style.display = "block";
+          card.style.display = "flex";
           setTimeout(() => { card.style.opacity = "1"; card.style.transform = "none"; }, 50);
         } else {
           card.style.opacity = "0";
