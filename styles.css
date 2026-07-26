@@ -270,11 +270,12 @@ body {
   background: var(--ink);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1.05rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  letter-spacing: -0.01em;
 }
 
 /* ---------- the 3D sound-field & its veil ---------- */
@@ -520,18 +521,7 @@ body.has-3d .hero__hint { position: absolute; bottom: 2.2rem; left: var(--pad); 
 .stat__n i { font-style: normal; font-size: 0.5em; }
 .stat__l { color: var(--muted); line-height: 1.55; font-size: 0.9rem; }
 
-/* Base elements & Typography for Human Eye Comfort */
-body {
-  background: var(--ink);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-  letter-spacing: -0.01em;
-}
+/* NOTE: body styles defined earlier at line ~269. Eye-comfort overrides merged there. */
 
 /* ============ sections ============ */
 .section {
@@ -570,9 +560,27 @@ body {
   border-color: var(--line-strong);
   box-shadow: 0 16px 40px -15px rgba(0, 0, 0, 0.4);
 }
+.service__n {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  margin-bottom: 1.1rem;
+}
+.service h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+.service p { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
 
 /* ============ work cards (Progressive Disclosure) ============ */
-.work { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.6rem; }
+.work { display: grid; grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr)); gap: 1.4rem; }
+
+/* Card visualizer canvas — proportional height in grid */
+.card__viz {
+  display: block;
+  width: 100%; height: 56px;
+  border-bottom: 1px solid var(--line);
+  opacity: 0.85;
+}
 
 .card {
   border: 1px solid var(--line);
@@ -592,12 +600,12 @@ body {
   transform: translateY(-4px);
   box-shadow: 0 20px 50px -20px rgba(194, 65, 124, 0.35);
 }
-.card__body { padding: 1.8rem; display: flex; flex-direction: column; height: 100%; justify-content: space-between; gap: 1.2rem; }
+.card__body { padding: 1.6rem; display: flex; flex-direction: column; flex: 1; gap: 0.8rem; }
 .card__meta {
   display: flex; justify-content: space-between; align-items: center;
-  color: var(--gold);
-  font-size: 0.75rem;
-  margin-bottom: 0.2rem;
+  color: var(--faint);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
 }
 .card__title {
   font-size: 1.4rem;
@@ -1379,6 +1387,10 @@ body {
   :root {
     --pad: 1.5rem;
   }
+
+  .work {
+    grid-template-columns: 1fr;
+  }
   
   .nav {
     flex-wrap: wrap;
@@ -1508,34 +1520,57 @@ body {
     --pad: 1rem;
   }
 
+  .nav {
+    padding-inline: 0.8rem;
+  }
   .nav__brand span {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
+  }
+  .nav__links {
+    display: none;
   }
   .theme-toggle-btn {
-    padding: 0.35rem 0.65rem;
-    font-size: 0.7rem;
-    min-height: 40px;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.65rem;
+    min-height: 36px;
   }
   .btn--pill {
-    padding: 0.45rem 0.85rem;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.65rem;
+    min-height: 36px;
+  }
+
+  .hero__title {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+  .hero__tech-strip {
+    gap: 0.4rem;
+  }
+  .tech-pill {
     font-size: 0.68rem;
-    min-height: 40px;
+    padding: 0.35rem 0.7rem;
   }
 
   .card__body {
-    padding: 1.25rem;
+    padding: 1.2rem;
   }
   .card__meta {
     flex-direction: column;
-    gap: 0.3rem;
+    gap: 0.2rem;
+    align-items: flex-start;
+  }
+  .card__title {
+    font-size: 1.2rem;
   }
   .card__metrics {
-    flex-direction: column;
     gap: 1rem;
   }
-  
+  .card__viz {
+    height: 44px;
+  }
+
   .contact__mail {
-    font-size: clamp(1.3rem, 6vw, 2.2rem);
+    font-size: clamp(1.1rem, 5vw, 1.8rem);
     word-break: break-all;
   }
   .contact__links {
@@ -1571,12 +1606,36 @@ body {
 
   .back-to-top {
     bottom: 1.2rem;
-    right: 1.2rem;
-    width: 44px;
-    height: 44px;
+    left: 1.2rem;
+    width: 40px;
+    height: 40px;
+    z-index: 9900;
   }
   #shapeLabel {
     display: none;
+  }
+
+  .services-offerings {
+    grid-template-columns: 1fr !important;
+  }
+  .estimator-form {
+    grid-template-columns: 1fr !important;
+  }
+  .estimator-result {
+    flex-direction: column !important;
+    text-align: center;
+  }
+  .estimator-result .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .about-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skills-grid-v2 {
+    grid-template-columns: 1fr;
   }
 }
 
