@@ -52,35 +52,101 @@ const clamp=value=>Math.max(0,Math.min(1,value));
 const smooth=value=>{const p=clamp(value);return p*p*(3-2*p)};
 const mix=(a,b,t)=>a+(b-a)*t;
 
-function chime(frequency) {
-  if(!audio||audio.state!=="running") return;
+let soundEnabled=false, musicTimer, nextBeat, beat=0, dreamLayer;
+function chime(frequency,t=audio?.currentTime,level=.075,output=volume) {
+  if(!soundEnabled || audio?.state!=="running") return;
   for(const multiple of [1,2.01,3.98]){
     const tone=audio.createOscillator();
     const gain=audio.createGain();
-    const t=audio.currentTime;
     tone.frequency.value=frequency*multiple;
+    gain.gain.value=0;
     gain.gain.setValueAtTime(0,t);
-    gain.gain.linearRampToValueAtTime(.055/multiple,t+.025);
+    gain.gain.linearRampToValueAtTime(level/multiple,t+.025);
     gain.gain.exponentialRampToValueAtTime(.00001,t+1.7/multiple);
-    tone.connect(gain).connect(volume);
-    tone.start();tone.stop(t+2);
+    tone.connect(gain).connect(output);
+    tone.start(t);tone.stop(t+2);
+  }
+}
+function createScore(){
+  audio=new AudioContext();
+  volume=audio.createGain();
+  volume.gain.value=0;
+  volume.connect(audio.destination);
+  dreamLayer=audio.createGain();
+  dreamLayer.gain.value=mode==="wake"?0:1;
+  dreamLayer.connect(volume);
+  for(const [i,hz] of [130.81,196,261.8,329.63,392.4,523.25].entries()){
+    const tone=audio.createOscillator(), swell=audio.createOscillator();
+    const depth=audio.createGain(), voice=audio.createGain();
+    tone.frequency.value=hz;
+    voice.gain.value=.049/(1+i*.34);
+    swell.frequency.value=.052+i*.019;
+    depth.gain.value=voice.gain.value*.74;
+    swell.connect(depth).connect(voice.gain);
+    tone.connect(voice).connect(i<4?volume:dreamLayer);
+    swell.start();
+    tone.start();
+  }
+  audio.onstatechange=syncSound;
+  nextBeat=0;
+}
+const melody=[523.25,659.25,784,587.33,440,523.25,392,587.33];
+function scheduleScore(){
+  if(!soundEnabled || document.hidden || audio.state!=="running") return;
+  const now=audio.currentTime;
+  if(nextBeat<now) nextBeat=now+.08;
+  while(nextBeat<now+.4){
+    const note=melody[beat%melody.length];
+    if(beat%2===0) chime(note,nextBeat,.038);
+    chime(note*.5,nextBeat+.5,.055,dreamLayer);
+    nextBeat+=1.25;
+    beat++;
+  }
+}
+function syncSound(){
+  const on=soundEnabled && audio?.state==="running";
+  const label=on?"Sound on":"Sound off";
+  for(const button of [get("sound"),get("mobileSound"),get("dreamSound")]){
+    if(!button) continue;
+    button.setAttribute("aria-pressed",String(on));
+    (button.querySelector("span")||button).textContent=label;
+  }
+}
+async function updateAudio(){
+  clearInterval(musicTimer);
+  if(!audio) return;
+  if(!soundEnabled || document.hidden){
+    volume.gain.setTargetAtTime(0,audio.currentTime,.012);
+    await new Promise(resolve=>setTimeout(resolve,85));
+    if(!soundEnabled || document.hidden) await audio.suspend();
+  }else{
+    await audio.resume();
+    if(!soundEnabled || document.hidden) return;
+    volume.gain.setTargetAtTime(1,audio.currentTime,.04);
+    clearInterval(musicTimer);
+    scheduleScore();
+    musicTimer=setInterval(scheduleScore,200);
+  }
+  syncSound();
+}
+function soundError(){
+  soundEnabled=false;
+  clearInterval(musicTimer);
+  if(volume) volume.gain.value=0;
+  syncSound();
+  for(const button of [get("sound").querySelector("span"),get("mobileSound"),get("dreamSound")]){
+    if(button) button.textContent="Sound unavailable";
   }
 }
 async function soundToggle(){
   try {
-    if (!audio) {
-      audio=new AudioContext();
-      volume=audio.createGain();
-      volume.connect(audio.destination);
-    }
-    if(get("sound").getAttribute("aria-pressed")==="true") await audio.suspend();
-    else { await audio.resume(); chime(396) }
-    const label=audio.state==="running"?"Sound on":"Sound off";
-    get("sound").setAttribute("aria-pressed",String(audio.state==="running"));
-    get("sound").querySelector("span").textContent=label;
-    if(get("mobileSound")) get("mobileSound").textContent=label;
-  } catch { get("sound").querySelector("span").textContent="Sound unavailable" }
+    if(!audio || audio.state==="closed") createScore();
+    soundEnabled=!(soundEnabled && audio.state==="running");
+    await updateAudio();
+    if(soundEnabled) chime(392);
+  } catch { soundError() }
 }
+document.addEventListener("visibilitychange",()=>updateAudio().catch(soundError));
 get("sound").onclick=soundToggle;
 const studies = [
   ["Evidence retrieval","A second model checks each draft against the passages the agent retrieved."],
@@ -406,6 +472,7 @@ get("menu").onclick=()=>{
     <a href="blog/index.html">Blog</a><a href="assets/Arpan_Majumdar_Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
     <a href="#contact">Contact</a><button class="action" id="mobileSound">${get("sound").querySelector("span").textContent}</button>`;
   get("mobileSound").onclick=soundToggle;
+  syncSound();
   focusSheet();
 };
 get("back").onclick=()=>{
@@ -422,6 +489,7 @@ window.addEventListener("hashchange",route);
 
 function leaveDream(){
   mode="wake";
+  if(dreamLayer) dreamLayer.gain.setTargetAtTime(0,audio.currentTime,.25);
   dive=0;
   crystal.reset();
   get("portfolio").style.opacity="";
@@ -431,10 +499,12 @@ function leaveDream(){
   origin?.focus({preventScroll:true});
   requestDraw();
 }
-const play=createDream(leaveDream,chime);
+get("dreamSound").onclick=soundToggle;
+const play=createDream(leaveDream,chime,features.map(f=>f.short));
 function dream(){
   if(mode!=="wake") return;
   mode="falling";
+  if(dreamLayer) dreamLayer.gain.setTargetAtTime(1,audio.currentTime,.25);
   requestDraw();
   origin=document.activeElement;
   chime(249);

@@ -29,12 +29,12 @@
   }
   </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=notes-1">
+  <link rel="stylesheet" href="styles.css?v=flight-1">
   <script defer src="assets/three.min.js"></script>
   <script defer src="projects.js"></script>
   <script defer src="crystal.js"></script>
-  <script defer src="dream.js"></script>
-  <script defer src="main.js?v=wake-motion-4"></script>
+  <script defer src="dream.js?v=flight-1"></script>
+  <script defer src="main.js?v=flight-audio-2"></script>
 </head>
 <body>
   <div id="opening" hidden><button id="enter">[ Enter ]</button></div>
@@ -140,15 +140,21 @@
   </dialog>
   <section id="dream" aria-label="Signal flight" hidden>
     <canvas id="flight" aria-label="Fly through glowing signals to discover projects"></canvas>
-    <div class="flight-top"><button id="exit">← Wake up</button><button id="pause">Pause</button><span id="score">00 / 03</span></div>
+    <div class="flight-top"><button id="exit">← Wake up</button><button id="dreamSound" aria-pressed="false">Sound off</button><button id="pause">Pause</button><span id="score">00 / 03</span></div>
     <div id="rules">
-      <p class="eyebrow">Arpan Majumdar · Dream mode</p>
-      <h2>Signal flight</h2>
-      <p>Glide through three light rings to find my projects. Steer with your mouse, touch or arrow keys.</p>
-      <button id="start">Begin flight →</button>
+      <p class="eyebrow">Arpan Majumdar / Dream</p>
+      <h2>Signal <em>flight</em></h2>
+      <p>Fly through three rings to discover my work.</p>
+      <div class="launch">
+        <p>Steer with your mouse, touch or arrow keys.</p>
+        <button id="start">Begin flight <span>→</span></button>
+        <button id="skip">View projects</button>
+      </div>
     </div>
     <span id="message" role="status"></span>
-    <div id="found" hidden><small>Three signals collected</small><h2>Recovered work</h2><div id="rewards"></div><button id="replay">Fly again ↻</button></div>
+    <div id="hud" hidden><span id="target"></span><div><i id="approach"></i></div></div>
+    <div id="paused" hidden><h2>Flight paused</h2><button id="resume">Resume flight →</button></div>
+    <div id="found" hidden><small>Arpan Majumdar / Selected work</small><h2>Projects</h2><div id="rewards"></div><button id="replay">Fly again ↻</button></div>
   </section>
   <noscript><a href="blog/index.html">Read my engineering blog</a></noscript>
 </body>
