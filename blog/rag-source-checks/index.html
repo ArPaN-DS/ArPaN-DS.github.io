@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Does the source actually support the RAG answer? | Arpan Majumdar</title>
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/rag-source-checks/">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+<header><a href="../../index.html#home">Arpan Majumdar</a><a href="../index.html">Blog</a></header>
+<main><article>
+      <a class="reading-back" href="../index.html">All engineering notes</a>
+      <h1>Does the source actually support the RAG answer?</h1>
+      <p class="reading-byline">Arpan Majumdar</p>
+      <p class="reading-lede">When I review a RAG answer, I look for the sentence that proves the claim. A citation can point to the right document and still send me looking for a sentence that is not there.</p>
+      <h2>Try it with a refund policy</h2>
+      <p>Here is a hypothetical example. A customer asks whether they can return a refurbished laptop after 20 days. The search returns this line from the returns policy:</p>
+      <blockquote>New laptops can be returned within 30 days.</blockquote>
+      <p>The answer comes back as "Yes, you have 30 days." You can see why the search liked that passage: it has laptops, returns, and a deadline. Yet the word <em>new</em> changes what the policy covers. I mark the answer unsupported until the rule for refurbished stock is found.</p>
+      <h2>Check what made it into the prompt</h2>
+      <p>Keep the question, the passages the model actually saw, and the answer together. If the refurbished policy never made it into those passages, look at retrieval. Maybe the index has the wrong version of the policy, or the reranker dropped the paragraph. If the right policy was in the prompt and the model still chose the rule for new laptops, look at generation.</p>
+      <p>That split matters when testing a fix. Pulling in more passages can help the first failure while making the second harder to diagnose.</p>
+      <h2>Give the reviewer something to check</h2>
+      <p>In the RAG system on my portfolio, a second model reviews the reasoner's output. A useful check is to take one claim at a time and ask the reviewer to quote the exact wording that supports it. In the laptop example, I also ask it to flag the product condition and the deadline explicitly. A reviewer can miss those details too, so the quoted passage stays visible to the person checking the result.</p>
+      <p>For a small test set, I save one question where the right rule is retrieved, one where only a similar rule is retrieved, and one where the rule is absent. Then I check whether the system gives the reader a straight answer when it has the evidence and states what is missing when it needs more.</p>
+
+  <a class="action" href="../../index.html#project/agentic-rag">Explore the RAG system →</a>
+</article></main></body></html>

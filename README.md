@@ -1,57 +1,23 @@
-# Arpan Majumdar — Portfolio
+# Arpan Majumdar’s portfolio
 
-A live 3D portfolio built around one idea: **"I build AI that listens, sees & reasons."**
-A single particle field (Three.js) lives behind the whole site and **morphs through
-five formations as you scroll**, one per domain of work:
+GitHub Pages serves [the portfolio](https://arpan-ds.github.io/) from the root of `main`. Run this command from the repository root and open [the local preview](http://127.0.0.1:8131/).
 
-1. Waveform terrain — speech & audio AI (hero)
-2. Neural network with pulsing activations — model training (what I do)
-3. Data clusters, an embedding scatter — data science (experience)
-4. Rotating knowledge graph — agentic AI (research)
-5. Generative core, a breathing particle sun — GenAI (contact)
-
-A caption at bottom-right names each formation as it forms. The field also reacts
-to your cursor with ripples of energy. Content is written in plain language so it
-works for recruiters, enterprises and freelance clients — not just engineers.
-
-**Debug trick:** append `?shape=0` … `?shape=4` to the URL to lock the field to
-one formation.
-
-## View it
-
-Just open `index.html` in any modern browser (double-click works — the 3D scene
-loads from a CDN and runs even from a local file).
-
-For the smoothest experience, serve it:
-
-```
-cd site
-python -m http.server 8000        # then open http://localhost:8000
+```sh
+python -m http.server 8131 --bind 127.0.0.1
 ```
 
-## Deploy it (free options)
+The site uses static files. To host it separately, serve this folder as the site root. Three.js, fonts and images are bundled in `assets/` with the library and font licenses.
 
-- **GitHub Pages** — push this `site/` folder to a repo, enable Pages.
-- **Netlify / Vercel** — drag-and-drop the `site/` folder. Done.
-- Any static host works; there is no build step.
+## Explore
 
-## Edit content
+- In Wake, scroll to move through the project gallery, or use the Previous and Next buttons. Select a cover to read the project. The disciplines link to filtered project lists and research.
+- Hold the crystal for about a second, activate it with the keyboard, or choose Dream to enter Signal Flight. Move the pointer, tap the screen or use arrow keys to line up with each incoming ring. Press Escape or choose Wake up to return.
+- The sound control is opt-in. On small screens it lives in Menu.
+- Wake starts with motion on. The Motion button saves your choice in this browser. To start with reduced motion, open [the reduced-motion link](https://arpan-ds.github.io/?motion=reduced).
+- The walkthrough uses full motion at 1440 × 900 with scripted scrolling. The live gallery moves as you scroll. Browsers without WebGL 2 use a simpler Canvas version.
 
-Everything lives in `index.html` — search for the section comments
-(`HERO`, `SERVICES`, `WORK`, `EXPERIENCE`, `RESEARCH`, `ABOUT`, `CONTACT`).
+## Update the site
 
-- **Photo:** replace `assets/arpan.jpg` (keep roughly 900px wide).
-- **Résumé:** replace `assets/Arpan_Majumdar_Resume.pdf`.
-- **Colors:** the magma palette is defined at the top of `styles.css`
-  (`--violet`, `--magenta`, `--ember`, `--gold`).
+Edit the profile, publications and links in `index.html`. The project archive is in `projects.js`. Featured projects and discipline filters are in `main.js`. Keep project links in sync with project titles when renaming entries. Each blog post has its own directory under `blog/` and a link in `blog/index.html`.
 
-## How it degrades gracefully
-
-- No WebGL / very old browser → an animated 2D waveform takes the hero's place.
-- `prefers-reduced-motion` → everything renders as elegant still frames.
-- Mobile → lighter particle grid, capped pixel ratio, same design.
-
-## Tech
-
-Vanilla HTML/CSS/JS + Three.js (CDN, pinned to 0.170.0). No frameworks,
-no build step, ~60 KB of code + one 66 KB photo. Fonts from Google Fonts.
+The visual reference is [Daiki Fujita’s portfolio](https://daikifujita.com/). The ice geometry, refraction shader and flight game are implemented locally in `crystal.js` and `dream.js`.
