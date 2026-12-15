@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What does 120 BPM sound like? | Arpan Majumdar</title>
+  <meta name="description" content="Counting four moods in a narrow tempo range using my music classifier’s training data.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/music-mood-tempo/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../../index.html#work">Work</a><a href="../../index.html#contact">Contact</a></header>
+  <main>
+    <article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <h1>What does 120 BPM sound like?</h1>
+      <p class="reading-byline">Arpan Majumdar / Audio ML</p>
+      <p class="reading-lede">If all you knew about a track was that it sat near 120 beats per minute, would you call it happy? I counted the labels in my training data to see how far that guess would get.</p>
+      <h2>Hold the tempo roughly steady</h2>
+      <p>My <a href="https://github.com/ArPaN-DS/music-mood-classification">music mood classifier</a> uses a random forest with features including tempo, energy and mel-frequency cepstral coefficients (MFCCs). Before looking at model predictions, we can ask a simpler question of the 300 labelled rows.</p>
+      <p>Take every row with a mean tempo of at least 110 BPM and less than 130 BPM. That leaves 55 tracks. Here are their original labels.</p>
+      <figure><figcaption>Tracks by mood · 110 ≤ BPM &lt; 130</figcaption>
+      <div class="bar">happy<i style="width:100%"></i>20</div>
+      <div class="bar">angry<i style="width:90%"></i>18</div>
+      <div class="bar">sad<i style="width:45%"></i>9</div>
+      <div class="bar">relax<i style="width:40%"></i>8</div>
+      </figure>
+      <p>Always guessing “happy” in this band gets 20 right and 35 wrong. “Angry” trails by just two tracks. Those are counts from the training set. They tell us nothing about how often the trained forest gets a new song right.</p>
+      <h2>Reproduce the count</h2>
+      <p>Download <a href="https://github.com/ArPaN-DS/music-mood-classification/blob/HEAD/Acoustic_train.csv">Acoustic_train.csv</a> and run this beside it with Python and pandas.</p>
+      <pre><code>import pandas as pd
+
+      songs = pd.read_csv("Acoustic_train.csv")
+      bpm = songs["_Tempo_Mean"]
+      band = songs.loc[(bpm &gt;= 110) &amp; (bpm &lt; 130)]
+      print(band["Class"].value_counts())</code></pre>
+      <h2>What would a second feature buy us?</h2>
+      <p>Two recordings can share a pulse while one has a soft attack and the other opens with a sharp hit. The file includes a mean attack time column. I’d plot that against tempo and colour each point by mood to look for separation inside the band.</p>
+      <p>To test whether that helps, I’d compare a tempo-only model with one that also gets attack time, keeping the training and validation rows identical. I’d check the happy versus angry errors separately. A gain elsewhere could hide the exact confusion that prompted the experiment.</p>
+    </article>
+    <a class="next-note" href="../rag-source-checks/index.html"><small>Read next / Agentic RAG</small>Does the source actually support the RAG answer? →</a>
+  </main>
+</body>
+</html>

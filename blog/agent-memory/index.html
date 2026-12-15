@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Why an assistant can forget a correction | Arpan Majumdar</title>
+  <meta name="description" content="A one-result lookup in Synapse-RL shows why the order of filtering and ranking matters.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/agent-memory/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../../index.html#work">Work</a><a href="../../index.html#contact">Contact</a></header>
+  <main>
+    <article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <h1>Why an assistant can forget a correction</h1>
+      <p class="reading-byline">Arpan Majumdar / Agent memory</p>
+      <p class="reading-lede">On Monday I ask an assistant to send my weekly summary by email. On Tuesday I switch to chat. On Friday it asks where to send the summary. Both instructions are still in memory. How did it lose the answer?</p>
+      <h2>Follow the lookup</h2>
+      <p>In my Synapse-RL project, a memory can point to the entry that replaced it. The earlier entry gets marked as superseded. A separate index groups memories by intent and ranks them by confidence.</p>
+      <p>Here’s a small example with invented scores. Suppose both instructions have already been linked correctly, and the old one still ranks first in the index.</p>
+      <table><caption>Weekly summary delivery</caption>
+      <thead><tr><th>Channel</th><th>Confidence</th><th>Status</th></tr></thead>
+      <tbody><tr><td>Email</td><td>0.95</td><td>Superseded</td></tr>
+      <tr><td>Chat</td><td>0.90</td><td>Active</td></tr></tbody></table>
+      <p>Ask for just one result. The lookup takes the first entry and checks its status. Email is out of date, so it gets discarded. Chat never reaches the status check. The assistant gets an empty list.</p>
+      <h2>Move the limit</h2>
+      <p>Here’s a small Python version of the problem. The pairs are already in confidence order. The second value tells us whether the instruction is active.</p>
+      <pre><code>ranked = [("email", False), ("chat", True)]
+      k = 1
+
+      early = [x for x, live in ranked[:k] if live]
+      eligible = [x for x, live in ranked if live]
+
+      assert early == []
+      assert eligible[:k] == ["chat"]</code></pre>
+      <p>I’d stop the search after collecting the requested number of active entries. That preserves the ranking among eligible memories. Increasing the limit to two happens to work here, but the next correction could put two stale instructions ahead of the current one.</p>
+      <h2>Test the answer after a restart</h2>
+      <p>The in-memory index also limits how many candidates it retains. If obsolete instructions fill that list, changing the lookup alone won’t recover an entry that has already dropped out. I’d check the index when a correction arrives, then repeat the same query after reloading the saved memories.</p>
+      <p>My test would ask for exactly one channel and expect chat both times. Checking only that email disappeared would let the empty result pass.</p>
+    </article>
+    <a class="next-note" href="../streaming-audio/index.html"><small>Read next / Audio systems</small>How much memory does an hour of audio need? →</a>
+  </main>
+</body>
+</html>

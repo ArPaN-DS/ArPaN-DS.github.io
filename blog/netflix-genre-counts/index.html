@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How two films become four rows | Arpan Majumdar</title>
+  <meta name="description" content="A Power BI counting problem from my Netflix dashboard, illustrated with two titles.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/netflix-genre-counts/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../../index.html#work">Work</a><a href="../../index.html#contact">Contact</a></header>
+  <main>
+    <article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <h1>How two films become four rows</h1>
+      <p class="reading-byline">Arpan Majumdar / Data analysis</p>
+      <p class="reading-lede">Select two genres in a film catalogue. One film belongs to both. How many times should it appear in the total?</p>
+      <p>My <a href="https://www.kaggle.com/datasets/arpan0/netflix-movies-and-tv-shows-analysis-dashboard">Netflix dashboard on Kaggle</a> looks at the mix of films and TV shows, ratings and popular genres. The tricky part of putting those views together is deciding what a row represents.</p>
+      <h2>Start with two imaginary films</h2>
+      <p>Suppose film A is a comedy and a drama. Film B is a drama and a thriller. Split the genre field into rows so each genre can appear on a chart.</p>
+      <table><caption>Example title–genre pairs</caption><thead><tr><th>Title ID</th><th>Genre</th></tr></thead>
+      <tbody><tr><td>A</td><td>Comedy</td></tr><tr><td>A</td><td>Drama</td></tr><tr><td>B</td><td>Drama</td></tr><tr><td>B</td><td>Thriller</td></tr></tbody></table>
+      <p>There are now four rows. The drama bar should read two. Comedy and thriller should each read one. Adding the bars gives four genre assignments, even though you can only watch two films.</p>
+      <h2>Give each count a name</h2>
+      <p>For a Power BI table named <code>TitleGenre</code> with one row per unique pair and a nonblank ID, I’d define two separate DAX measures.</p>
+      <pre><code>Titles = DISTINCTCOUNT(TitleGenre[TitleID])
+
+      Genre assignments = COUNTROWS(TitleGenre)</code></pre>
+      <p>The first measure answers “How many different films match my selection?” The second answers “How many links between films and genres are visible?” Both can be useful. Only one belongs above a chart labelled “Total titles.”</p>
+      <h2>Check the filter before shipping</h2>
+      <p>Select comedy alone. Both measures give one. Add drama. The selection now includes A twice and B once, so the title count should rise to two and the assignment count to three. That second click catches an error a single selection can hide.</p>
+      <p>There’s one more edge case. A title with no genre can disappear during the split. I’d compare the unfiltered title count against the original catalogue and keep an explicit “Unclassified” entry for any missing genre.</p>
+    </article>
+    <a class="next-note" href="../agent-memory/index.html"><small>Read next / Agent memory</small>Why an assistant can forget a correction →</a>
+  </main>
+</body>
+</html>

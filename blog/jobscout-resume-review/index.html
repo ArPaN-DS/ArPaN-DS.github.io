@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>When a résumé borrows a skill from the job ad | Arpan Majumdar</title>
+  <meta name="description" content="How JobScout separates what an employer wants from what a candidate has done.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/jobscout-resume-review/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../../index.html#work">Work</a><a href="../../index.html#contact">Contact</a></header>
+  <main>
+    <article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <h1>When a résumé borrows a skill from the job ad</h1>
+      <p class="reading-byline">Arpan Majumdar / AI agents</p>
+      <p class="reading-lede">A job ad asks for Kubernetes. The candidate’s profile says Docker. A writing agent combines the two into “Deployed containerized services on Kubernetes.” Where did that last word come from?</p>
+      <h2>Two inputs with different jobs</h2>
+      <p>In JobScout AI, the application writer gets both a candidate profile and a job description. The job description helps the writer decide which experience to put first. Only the candidate can establish what they actually did.</p>
+      <p>Take a fictional profile with one line about deployment. Here’s how I’d review the draft.</p>
+      <dl>
+      <dt>Profile</dt><dd>Packaged a Python API in Docker for local testing.</dd>
+      <dt>Vacancy</dt><dd>Run production services on Kubernetes.</dd>
+      <dt>Draft</dt><dd>Deployed a Python API to production on Kubernetes.</dd>
+      </dl>
+      <p>Deleting “Kubernetes” still leaves a false claim. Packaging an API for a test run says nothing about who deployed it or where it ran. A keyword check can catch the new tool and miss the new responsibility.</p>
+      <h2>Give the reviewer a narrower task</h2>
+      <p>The <a href="https://github.com/ArPaN-DS/JobScout-AI#readme">JobScout workflow</a> runs grounding checks on the generated application and passes the material to a second model for review. The writer can then revise the draft using the critic’s feedback.</p>
+      <p>For this example, I’d ask the critic to return the unsupported action, the environment and the tool separately. That gives the writer a precise edit to make.</p>
+      <blockquote>Keep the Python API and Docker. Restore “packaged” and “for local testing.” Ask the candidate about deployment.</blockquote>
+      <h2>Change just the vacancy</h2>
+      <p>One test I’d run with a fixed profile is to swap Kubernetes for a different platform in the ad, then remove the platform requirement altogether. Compare the three resulting bullets. If the candidate’s deployment history changes with the vacancy, the reviewer has let a requirement through as evidence.</p>
+      <p>The useful output might be a question for the candidate. “Did you deploy this API beyond your laptop?” can uncover experience the profile left out. Until the candidate answers, the Docker example can stand on its own.</p>
+    </article>
+    <a class="next-note" href="../music-mood-tempo/index.html"><small>Read next / Audio ML</small>What does 120 BPM sound like? →</a>
+  </main>
+</body>
+</html>

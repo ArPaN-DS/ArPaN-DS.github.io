@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How much memory does an hour of audio need? | Arpan Majumdar</title>
+  <meta name="description" content="The difference between decoding a whole recording and reading a few seconds at a time.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/streaming-audio/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../../index.html#work">Work</a><a href="../../index.html#contact">Contact</a></header>
+  <main>
+    <article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <h1>How much memory does an hour of audio need?</h1>
+      <p class="reading-byline">Arpan Majumdar / Audio systems</p>
+      <p class="reading-lede">An hour of stereo audio at 48 kHz takes about 1.29 GiB as 32-bit floating-point samples. A volume meter can read it a few seconds at a time.</p>
+      <h2>Count what the decoder produces</h2>
+      <p>In my media editor, the size of the file on disk tells me little about the memory needed to process it. A frame holds one sample from each channel. For stereo, that means two values per frame. A float32 value takes four bytes.</p>
+      <pre><code>frames = 48_000 * 60 * 60
+      bytes_per_frame = 2 * 4
+      print(frames * bytes_per_frame)
+      # 1,382,400,000 bytes</code></pre>
+      <p>That accounts for the samples alone. A second array holding an edited copy could double that part of the memory budget.</p>
+      <h2>What fits in one block?</h2>
+      <p>The editor’s streaming path reads blocks of 262,144 frames. At the same sample rate, each full block covers about 5.46 seconds. Its stereo sample data occupies exactly 2 MiB. The reader can release earlier samples as the window moves forward.</p>
+      <p>For a simple sample peak meter, only the largest absolute value seen so far needs to survive between blocks. Here’s a standalone example using NumPy and SoundFile with a local WAV file.</p>
+      <pre><code>import numpy as np
+      import soundfile as sf
+
+      peak = 0.0
+      for block in sf.blocks(
+          "recording.wav", blocksize=262_144,
+          dtype="float32", always_2d=True
+      ):
+          peak = max(peak, float(np.abs(block).max()))
+      print(peak)</code></pre>
+      <p>The 2 MiB figure covers one full input block. The decoder, the absolute value calculation and the rest of the app use additional memory. Some formats in the editor also take a different path that loads the full recording.</p>
+      <h2>Put the loudest sample at the end</h2>
+      <p>For a quick test, make a silent recording one frame longer than a full block. Set the last right-channel sample to 0.75. The meter should report 0.75. A result of zero would be a reason to inspect the short final block and the channel selection.</p>
+      <p>This calculation measures sample peak. For a true-peak meter, interpolation needs context from neighbouring samples. I’d move a test signal across the block boundary and compare the result with a continuous pass before trusting that meter.</p>
+    </article>
+    <a class="next-note" href="../jobscout-resume-review/index.html"><small>Read next / AI agents</small>When a résumé borrows a skill from the job ad →</a>
+  </main>
+</body>
+</html>

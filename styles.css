@@ -156,7 +156,44 @@ body.playing #cursor,body:has(dialog[open]) #cursor { display:none }
 .ledger small { font:400 12px DM,monospace; letter-spacing:0; text-transform:uppercase }
 .ledger span { padding-right:7vw }
 .ledger p { font-size:clamp(19px,2.1vw,40px); letter-spacing:-.03em }
-#blog .statement { margin-bottom:30px }
+#blog .notes { width:65%; position:relative; z-index:4 }
+.notes { margin-bottom:28px; border-bottom:1px solid #12121255 }
+.notes a {
+  display:grid; grid-template-columns:19% 1fr auto; gap:1em; align-items:baseline;
+  padding:1.4em 0; border-top:1px solid #12121255;
+}
+.notes small,.next-note small,.reading dt,.reading figcaption,.reading caption {
+  display:block; font:12px/1.5 DM,monospace; text-transform:uppercase; letter-spacing:0;
+}
+.notes span,.notes b,.next-note { font:500 clamp(25px,2.65vw,52px)/1.08 Tight,sans-serif; letter-spacing:-.04em }
+#blog .notes span,#blog .notes b { font-size:clamp(22px,1.9vw,42px) }
+.notes span small { font:400 17px/1.4 Tight,sans-serif; text-transform:none; margin-top:9px; color:#474641 }
+.notes b { transition:transform .2s ease }
+.notes a:hover b,.notes a:focus-visible b { transform:translate(3px,-3px) }
+.reading article h1 { font-size:clamp(40px,5.2vw,78px); text-wrap:balance }
+.reading article a { text-decoration:underline; text-underline-offset:.15em }
+.reading article a.action { font-size:14px }
+.reading table,.reading dl,.reading figure,.reading pre {
+  margin:32px 0; border-block:1px solid #12121255; padding:20px 0;
+}
+.reading table { width:100%; text-align:left; border-collapse:collapse }
+.reading caption { text-align:left; margin-bottom:10px }
+.reading td,.reading th { padding:6px 0; border-top:1px solid #12121233 }
+.reading dd { margin:3px 0 16px }
+.reading dd:last-child { margin-bottom:0 }
+.reading code { font: .83em/1.6 DM,monospace; overflow-wrap:anywhere }
+.reading pre { white-space:pre-wrap }
+.reading figcaption { margin-bottom:18px }
+.bar { display:grid; grid-template-columns:60px 1fr 26px; align-items:center; gap:12px; font:15px/2 DM,monospace }
+.bar i { height:12px; background:var(--ink) }
+.next-note { display:block; margin-top:60px; border-top:1px solid; padding:24px 0 }
+.next-note small { margin-bottom:12px }
+@media(max-width:900px) {
+  #blog .notes { width:100% }
+  .notes a { grid-template-columns:1fr auto; gap:10px; padding:20px 0 }
+  .notes a>small { grid-column:1/-1 }
+  .notes span small { font-size:16px }
+}
 #contact { padding-bottom:150px }
 .send { font-weight:600; font-size:15.5vw; letter-spacing:-.06em; display:block; line-height:.82; margin-bottom:10vh; width:fit-content; text-transform:uppercase }
 .networks { display:flex; gap:22px; flex-wrap:wrap; position:relative; z-index:4 }
