@@ -93,7 +93,7 @@ track.innerHTML=features.map((f,i)=>`
     <div class="study" aria-hidden="true"><span>${studies[i][0]}</span><canvas width="720" height="420"></canvas></div>
     <p class="study-note">${studies[i][1]}</p>
     <div class="description">
-      <span class="eyebrow">0${i+1} — ${f.area}</span>
+      <span class="eyebrow">0${i+1} / ${f.area}</span>
       <h3>${f.short}</h3>
       <p>${f.stack}</p>
       <a href="${projectLink(f.name)}" class="action">Open project →</a>
