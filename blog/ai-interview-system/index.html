@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Retrieve context while the candidate is speaking | Arpan Majumdar</title>
+  <meta name="description" content="Inside a voice interviewer that runs transcription, retrieval and analysis alongside a live conversation.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/ai-interview-system/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../index.html">Blog</a><a href="../../index.html#contact">Contact</a></header>
+  <main><article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <p class="eyebrow">Conversational AI / speech</p>
+      <h1>Retrieve context while the candidate is speaking</h1>
+      <p class="reading-byline">Arpan Majumdar / Project note</p>
+      <p class="reading-lede">A voice interviewer can prepare its next response before a speaker finishes a turn. My interview system starts retrieval while the candidate is speaking, so it does not have to wait for a separate search after each answer.</p><h2>Let the transcript drive search</h2><p>FastAPI WebSockets carry the conversation. Speech recognition, retrieval and video analysis run concurrently, with a fresh search every 25 transcript characters. The system can gather relevant context as an answer develops.</p><h2>Coordinate listening and speaking</h2><p>Gemini Live streams PCM audio in both directions. The voice layer controls when the microphone is active and when text to speech plays. That handoff matters in a conversation where the interviewer must hear a complete answer before it responds.</p><h2>Keep assessment reviewable</h2><p>The evaluation combines Wav2Vec2 audio features, language cues and visual observations in a structured rubric. PostgreSQL stores interview records and ReportLab generates the candidate report. The project reports under 200 milliseconds of perceived response latency.</p><p>Those signals belong in a reviewable assessment with context visible to the people making a decision.</p>
+    </article>
+    <a class="action" href="../../index.html#project/ai-interview-system">Open project details →</a>
+  </main>
+</body>
+</html>

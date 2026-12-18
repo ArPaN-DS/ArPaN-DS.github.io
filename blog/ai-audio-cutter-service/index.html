@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Make speaker clips from long telephone audio | Arpan Majumdar</title>
+  <meta name="description" content="How diarization, speaker matching and clip rules shape exported audio.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/ai-audio-cutter-service/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../index.html">Blog</a><a href="../../index.html#contact">Contact</a></header>
+  <main><article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <p class="eyebrow">Speech processing / APIs</p>
+      <h1>Make speaker clips from long telephone audio</h1>
+      <p class="reading-byline">Arpan Majumdar / Project note</p>
+      <p class="reading-lede">Splitting a call by speaker takes more than cutting at pauses. The service standardizes audio, finds speaker turns, merges repeated speakers and packages the resulting clips for review.</p><h2>Prepare the recording</h2><p>FFmpeg and Pydub convert MP3, WAV and FLAC files to mono 16 kHz audio and estimate the noise floor. Pyannote identifies speaker changes in the prepared signal.</p><h2>Keep speaker labels consistent</h2><p>Similarity checks merge duplicate labels when a speaker reappears. The service filters segments shorter than 1.2 seconds and assigns consistent identifiers to the remaining speakers.</p><h2>Return reviewable exports</h2><p>A Flask API accepts uploads up to 5 GB and returns processing status with per speaker ZIP files. The merge and filtering rules shape what a reviewer receives, so keeping those rules explicit helps explain each clip.</p>
+    </article>
+    <a class="action" href="../../index.html#project/ai-audio-cutter-service">Open project details →</a>
+  </main>
+</body>
+</html>

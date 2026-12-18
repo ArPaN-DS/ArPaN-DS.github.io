@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Build the call timeline before the call is over | Arpan Majumdar</title>
+  <meta name="description" content="How telephone audio becomes transcription, risk signals and reviewable events.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/real-time-call-screener/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../index.html">Blog</a><a href="../../index.html#contact">Contact</a></header>
+  <main><article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <p class="eyebrow">Telephony / voice AI</p>
+      <h1>Build the call timeline before the call is over</h1>
+      <p class="reading-byline">Arpan Majumdar / Project note</p>
+      <p class="reading-lede">A phone call arrives as a narrow audio stream. A reviewer needs a timeline they can inspect during and after the call. The screener turns incoming audio into timestamped events and clips.</p><h2>Prepare the telephone signal</h2><p>Twilio sends 8 kHz μ-law audio over WebSockets. The pipeline filters noise, resamples the audio and uses Silero VAD to locate speech.</p><h2>Transcribe and score in parallel</h2><p>Gemini 2.0 Flash handles Hindi, Bengali and English transcription, with Faster-Whisper as a CPU fallback. WavLM checks two-second windows for possible synthetic speech. A separate model estimates vocal emotion.</p><p>Each model answers a different question. A transcript helps a person understand the words. A synthetic speech score looks for audio cues. An emotion estimate describes vocal features and does not establish intent.</p><h2>Keep the source with the event</h2><p>FastAPI stores timestamped events in PostgreSQL and keeps audio clips for review. The event, transcript and clip need to point to the same moment.</p>
+    </article>
+    <a class="action" href="../../index.html#project/real-time-call-screener">Open project details →</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Let a transcript answer point back to its speaker | Arpan Majumdar</title>
+  <meta name="description" content="How word timestamps, speaker labels and session memory help ground follow up answers.">
+  <link rel="canonical" href="https://arpan-ds.github.io/blog/audio-text-ai-agent/">
+  <link rel="stylesheet" href="../../styles.css?v=notes-2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23121212' d='M16 1 30 10 25 27 10 31 2 14Z'/%3E%3Cpath fill='%23eceae4' d='M16 4 21 19 6 14Z'/%3E%3C/svg%3E">
+</head>
+<body class="reading">
+  <header><a href="../../index.html#home">Arpan Majumdar</a><a href="../index.html">Blog</a><a href="../../index.html#contact">Contact</a></header>
+  <main><article>
+      <a class="reading-back" href="../index.html">← All engineering notes</a>
+      <p class="eyebrow">Agentic AI / transcription</p>
+      <h1>Let a transcript answer point back to its speaker</h1>
+      <p class="reading-byline">Arpan Majumdar / Project note</p>
+      <p class="reading-lede">An answer about a recording is easier to check when it points to the moment it came from. The Audio-Text AI Agent combines timestamped transcription, speaker labels, audio analysis and session context.</p><h2>Attach time and speaker to words</h2><p>Whisper produces multilingual transcripts with word-level timestamps. WebRTC VAD isolates speech. SpeechBrain embeddings and clustering group segments by speaker.</p><h2>Compare words and sound</h2><p>A multilingual sentiment model analyzes the text while a wav2vec2 model processes the audio. These paths describe different properties of the recording, so keeping them separate gives a reviewer more context than one combined label.</p><h2>Keep the conversation attached to the session</h2><p>Django manages Gemini session history. Celery workers process reviewer corrections. When the agent makes a claim, the timestamp and speaker label provide a route back to the relevant segment for listening.</p>
+    </article>
+    <a class="action" href="../../index.html#project/audio-text-ai-agent">Open project details →</a>
+  </main>
+</body>
+</html>
