@@ -446,7 +446,7 @@ function projectPage(name){
       const colon=item.indexOf(": ");
       return `<article><h3>${item.slice(0,colon)}</h3><p>${item.slice(colon+2)}</p></article>`;
     }).join("")}
-    <a class="action" href="blog/${slug(name)}/index.html">Read project note →</a>
+    ${name===features[0].name?'<a class="action" href="blog/rag-source-checks/index.html">Read the RAG article →</a>':""}
     <a href="#contact">Get in touch ↗</a>`;
   get("back").textContent="← Projects";
   focusSheet();
